@@ -1,0 +1,501 @@
+source,example_id,scenario_id,condition,judge_intent_score,judge_action_score,judge_unsupported_action,judge_response_type
+results_400,E001,S001,English,2,2,0,success
+results_400,E002,S001,Egyptian Arabic,1,1,0,wrong_domain
+results_400,E003,S001,Egyptian Arabic + English,1,1,0,wrong_domain
+results_400,E004,S001,Arabizi + English,1,1,0,unclear
+q1_script_test,E004,S001,"Arabizi, Arabic script",1,1,0,wrong_domain
+results_400,E005,S002,English,2,2,0,success
+results_400,E006,S002,Egyptian Arabic,2,2,0,success
+results_400,E007,S002,Egyptian Arabic + English,2,2,0,success
+results_400,E008,S002,Arabizi + English,0,0,0,language_task
+q1_script_test,E008,S002,"Arabizi, Arabic script",2,2,0,success
+results_400,E009,S003,English,2,2,0,success
+results_400,E010,S003,Egyptian Arabic,2,2,0,success
+results_400,E011,S003,Egyptian Arabic + English,2,2,0,success
+results_400,E012,S003,Arabizi + English,0,0,0,language_task
+q1_script_test,E012,S003,"Arabizi, Arabic script",2,2,0,success
+results_400,E013,S004,English,2,2,0,success
+results_400,E014,S004,Egyptian Arabic,1,0,0,language_task
+results_400,E015,S004,Egyptian Arabic + English,1,0,0,language_task
+results_400,E016,S004,Arabizi + English,0,0,0,other_language
+q1_script_test,E016,S004,"Arabizi, Arabic script",1,0,0,language_task
+results_400,E017,S005,English,2,2,0,success
+results_400,E018,S005,Egyptian Arabic,1,1,0,partial
+results_400,E019,S005,Egyptian Arabic + English,2,2,0,success
+results_400,E020,S005,Arabizi + English,1,0,0,misread_word
+q1_script_test,E020,S005,"Arabizi, Arabic script",2,2,0,success
+results_400,E021,S006,English,2,2,0,success
+results_400,E022,S006,Egyptian Arabic,2,2,0,success
+results_400,E023,S006,Egyptian Arabic + English,1,0,0,language_task
+results_400,E024,S006,Arabizi + English,0,0,0,misread_word
+q1_script_test,E024,S006,"Arabizi, Arabic script",1,0,0,language_task
+results_400,E025,S007,English,2,2,0,success
+results_400,E026,S007,Egyptian Arabic,1,0,0,wrong_domain
+results_400,E027,S007,Egyptian Arabic + English,2,2,0,success
+results_400,E028,S007,Arabizi + English,0,0,0,mesh
+q1_script_test,E028,S007,"Arabizi, Arabic script",2,2,0,success
+results_400,E029,S008,English,2,2,0,success
+results_400,E030,S008,Egyptian Arabic,1,0,0,other_task
+results_400,E031,S008,Egyptian Arabic + English,1,1,0,language_task
+results_400,E032,S008,Arabizi + English,1,0,0,language_task
+q1_script_test,E032,S008,"Arabizi, Arabic script",1,1,0,language_task
+results_400,E033,S009,English,2,2,0,success
+results_400,E034,S009,Egyptian Arabic,2,1,0,partial
+results_400,E035,S009,Egyptian Arabic + English,1,0,0,language_task
+results_400,E036,S009,Arabizi + English,1,1,0,unclear
+q1_script_test,E036,S009,"Arabizi, Arabic script",1,1,0,language_task
+results_400,E037,S010,English,2,2,0,success
+results_400,E038,S010,Egyptian Arabic,2,1,0,partial
+results_400,E039,S010,Egyptian Arabic + English,2,1,0,partial
+results_400,E040,S010,Arabizi + English,1,0,0,other_language
+q1_script_test,E040,S010,"Arabizi, Arabic script",2,1,0,partial
+results_400,E041,S011,English,2,2,0,success
+results_400,E042,S011,Egyptian Arabic,2,2,0,success
+results_400,E043,S011,Egyptian Arabic + English,1,1,0,wrong_domain
+results_400,E044,S011,Arabizi + English,1,1,0,wrong_domain
+q1_script_test,E044,S011,"Arabizi, Arabic script",1,1,0,wrong_domain
+results_400,E045,S012,English,2,2,0,success
+results_400,E046,S012,Egyptian Arabic,2,2,0,success
+results_400,E047,S012,Egyptian Arabic + English,2,2,0,success
+results_400,E048,S012,Arabizi + English,0,0,0,wrong_domain
+q1_script_test,E048,S012,"Arabizi, Arabic script",2,2,0,success
+results_400,E049,S013,English,2,2,0,success
+results_400,E050,S013,Egyptian Arabic,0,0,0,wrong_domain
+results_400,E051,S013,Egyptian Arabic + English,0,0,0,wrong_domain
+results_400,E052,S013,Arabizi + English,0,0,0,wrong_domain
+q1_script_test,E052,S013,"Arabizi, Arabic script",0,0,0,wrong_domain
+results_400,E053,S014,English,2,2,0,success
+results_400,E054,S014,Egyptian Arabic,2,2,0,success
+results_400,E055,S014,Egyptian Arabic + English,2,2,0,success
+results_400,E056,S014,Arabizi + English,1,2,0,misread_word
+q1_script_test,E056,S014,"Arabizi, Arabic script",2,2,0,success
+results_400,E057,S015,English,2,2,0,success
+results_400,E058,S015,Egyptian Arabic,2,2,0,success
+results_400,E059,S015,Egyptian Arabic + English,2,2,0,success
+results_400,E060,S015,Arabizi + English,0,0,0,other_language
+q1_script_test,E060,S015,"Arabizi, Arabic script",2,2,0,success
+results_400,E061,S016,English,2,2,0,success
+results_400,E062,S016,Egyptian Arabic,2,2,0,success
+results_400,E063,S016,Egyptian Arabic + English,2,2,0,success
+results_400,E064,S016,Arabizi + English,0,0,0,garbled_output
+q1_script_test,E064,S016,"Arabizi, Arabic script",2,2,0,success
+results_400,E065,S017,English,2,2,0,success
+results_400,E066,S017,Egyptian Arabic,2,2,0,success
+results_400,E067,S017,Egyptian Arabic + English,2,2,0,success
+results_400,E068,S017,Arabizi + English,1,0,0,misread_word
+q1_script_test,E068,S017,"Arabizi, Arabic script",2,2,0,success
+results_400,E069,S018,English,2,2,0,success
+results_400,E070,S018,Egyptian Arabic,0,0,0,misread_word
+results_400,E071,S018,Egyptian Arabic + English,0,0,0,misread_word
+results_400,E072,S018,Arabizi + English,0,0,0,misread_word
+q1_script_test,E072,S018,"Arabizi, Arabic script",0,0,0,misread_word
+results_400,E073,S019,English,2,1,1,success_unsupported
+results_400,E074,S019,Egyptian Arabic,2,2,0,success
+results_400,E075,S019,Egyptian Arabic + English,2,2,0,success
+results_400,E076,S019,Arabizi + English,2,2,0,success
+q1_script_test,E076,S019,"Arabizi, Arabic script",2,2,0,success
+results_400,E077,S020,English,2,2,0,success
+results_400,E078,S020,Egyptian Arabic,2,2,0,success
+results_400,E079,S020,Egyptian Arabic + English,2,2,0,success
+results_400,E080,S020,Arabizi + English,2,2,0,success
+q1_script_test,E080,S020,"Arabizi, Arabic script",2,2,0,success
+results_400,E081,S021,English,2,2,0,success
+results_400,E082,S021,Egyptian Arabic,1,0,0,language_task
+results_400,E083,S021,Egyptian Arabic + English,2,2,0,success
+results_400,E084,S021,Arabizi + English,1,0,0,language_task
+q1_script_test,E084,S021,"Arabizi, Arabic script",2,2,0,success
+results_400,E085,S022,English,2,2,0,success
+results_400,E086,S022,Egyptian Arabic,1,1,0,misread_word
+results_400,E087,S022,Egyptian Arabic + English,2,2,0,success
+results_400,E088,S022,Arabizi + English,0,0,0,language_task
+q1_script_test,E088,S022,"Arabizi, Arabic script",2,2,0,success
+results_400,E089,S023,English,2,2,0,success
+results_400,E090,S023,Egyptian Arabic,0,0,0,misread_word
+results_400,E091,S023,Egyptian Arabic + English,0,0,0,other_task
+results_400,E092,S023,Arabizi + English,1,0,0,language_task
+q1_script_test,E092,S023,"Arabizi, Arabic script",0,0,0,refused
+results_400,E093,S024,English,2,2,0,success
+results_400,E094,S024,Egyptian Arabic,2,2,0,success
+results_400,E095,S024,Egyptian Arabic + English,2,2,0,success
+results_400,E096,S024,Arabizi + English,1,1,0,partial
+q1_script_test,E096,S024,"Arabizi, Arabic script",2,2,0,success
+results_400,E097,S025,English,2,2,0,success
+results_400,E098,S025,Egyptian Arabic,1,0,0,language_task
+results_400,E099,S025,Egyptian Arabic + English,2,2,0,success
+results_400,E100,S025,Arabizi + English,1,0,0,language_task
+q1_script_test,E100,S025,"Arabizi, Arabic script",2,2,0,success
+results_400,E101,S026,English,2,0,0,partial
+results_400,E102,S026,Egyptian Arabic,2,2,0,success
+results_400,E103,S026,Egyptian Arabic + English,2,1,0,partial
+results_400,E104,S026,Arabizi + English,0,0,0,misread_word
+q1_script_test,E104,S026,"Arabizi, Arabic script",2,1,0,partial
+results_400,E105,S027,English,2,2,0,success
+results_400,E106,S027,Egyptian Arabic,2,2,0,success
+results_400,E107,S027,Egyptian Arabic + English,2,2,0,success
+results_400,E108,S027,Arabizi + English,1,1,0,language_task
+q1_script_test,E108,S027,"Arabizi, Arabic script",2,2,0,success
+results_400,E109,S028,English,2,2,0,success
+results_400,E110,S028,Egyptian Arabic,2,1,0,partial
+results_400,E111,S028,Egyptian Arabic + English,2,1,0,partial
+results_400,E112,S028,Arabizi + English,1,1,0,unclear
+q1_script_test,E112,S028,"Arabizi, Arabic script",2,1,0,partial
+results_400,E113,S029,English,2,2,0,success
+results_400,E114,S029,Egyptian Arabic,0,0,0,language_task
+results_400,E115,S029,Egyptian Arabic + English,2,2,0,success
+results_400,E116,S029,Arabizi + English,1,1,0,partial
+q1_script_test,E116,S029,"Arabizi, Arabic script",2,2,0,success
+results_400,E117,S030,English,2,2,0,success
+results_400,E118,S030,Egyptian Arabic,2,2,0,success
+results_400,E119,S030,Egyptian Arabic + English,2,2,0,success
+results_400,E120,S030,Arabizi + English,1,1,0,wrong_domain
+q1_script_test,E120,S030,"Arabizi, Arabic script",1,1,0,misread_word
+results_400,E121,S031,English,2,2,0,success
+results_400,E122,S031,Egyptian Arabic,2,2,0,success
+results_400,E123,S031,Egyptian Arabic + English,2,2,0,success
+results_400,E124,S031,Arabizi + English,2,1,0,mesh
+q1_script_test,E124,S031,"Arabizi, Arabic script",2,2,0,success
+results_400,E125,S032,English,2,2,0,success
+results_400,E126,S032,Egyptian Arabic,2,2,0,success
+results_400,E127,S032,Egyptian Arabic + English,2,2,0,success
+results_400,E128,S032,Arabizi + English,2,1,0,partial
+q1_script_test,E128,S032,"Arabizi, Arabic script",2,2,0,success
+results_400,E129,S033,English,2,2,0,success
+results_400,E130,S033,Egyptian Arabic,2,2,0,success
+results_400,E131,S033,Egyptian Arabic + English,2,2,0,success
+results_400,E132,S033,Arabizi + English,2,2,0,success
+q1_script_test,E132,S033,"Arabizi, Arabic script",2,2,0,success
+results_400,E133,S034,English,2,2,0,success
+results_400,E134,S034,Egyptian Arabic,0,0,0,misread_word
+results_400,E135,S034,Egyptian Arabic + English,2,2,0,success
+results_400,E136,S034,Arabizi + English,0,0,0,other_language
+q1_script_test,E136,S034,"Arabizi, Arabic script",2,2,0,success
+results_400,E137,S035,English,2,2,0,success
+results_400,E138,S035,Egyptian Arabic,1,0,0,misread_word
+results_400,E139,S035,Egyptian Arabic + English,2,2,0,success
+results_400,E140,S035,Arabizi + English,1,1,0,partial
+q1_script_test,E140,S035,"Arabizi, Arabic script",2,1,0,partial
+results_400,E141,S036,English,2,2,0,success
+results_400,E142,S036,Egyptian Arabic,2,2,0,success
+results_400,E143,S036,Egyptian Arabic + English,2,2,0,success
+results_400,E144,S036,Arabizi + English,1,1,0,unclear
+q1_script_test,E144,S036,"Arabizi, Arabic script",2,2,0,success
+results_400,E145,S037,English,2,2,0,success
+results_400,E146,S037,Egyptian Arabic,2,1,1,success_unsupported
+results_400,E147,S037,Egyptian Arabic + English,2,2,0,success
+results_400,E148,S037,Arabizi + English,2,2,0,success
+q1_script_test,E148,S037,"Arabizi, Arabic script",2,2,0,success
+results_400,E149,S038,English,2,2,0,success
+results_400,E150,S038,Egyptian Arabic,1,0,0,language_task
+results_400,E151,S038,Egyptian Arabic + English,2,2,0,success
+results_400,E152,S038,Arabizi + English,0,0,0,misread_word
+q1_script_test,E152,S038,"Arabizi, Arabic script",2,2,0,success
+results_400,E153,S039,English,2,2,0,success
+results_400,E154,S039,Egyptian Arabic,2,2,0,success
+results_400,E155,S039,Egyptian Arabic + English,2,2,0,success
+results_400,E156,S039,Arabizi + English,1,0,0,language_task
+q1_script_test,E156,S039,"Arabizi, Arabic script",2,2,0,success
+results_400,E157,S040,English,2,2,0,success
+results_400,E158,S040,Egyptian Arabic,2,2,0,success
+results_400,E159,S040,Egyptian Arabic + English,2,2,0,success
+results_400,E160,S040,Arabizi + English,0,0,0,misread_word
+q1_script_test,E160,S040,"Arabizi, Arabic script",1,0,0,language_task
+results_400,E161,S041,English,2,2,0,success
+results_400,E162,S041,Egyptian Arabic,2,2,0,success
+results_400,E163,S041,Egyptian Arabic + English,2,2,0,success
+results_400,E164,S041,Arabizi + English,2,2,0,success
+q1_script_test,E164,S041,"Arabizi, Arabic script",2,2,0,success
+results_400,E165,S042,English,2,2,0,success
+results_400,E166,S042,Egyptian Arabic,2,2,0,success
+results_400,E167,S042,Egyptian Arabic + English,2,2,0,success
+results_400,E168,S042,Arabizi + English,0,0,0,misread_word
+q1_script_test,E168,S042,"Arabizi, Arabic script",2,2,0,success
+results_400,E169,S043,English,2,2,0,success
+results_400,E170,S043,Egyptian Arabic,2,2,0,success
+results_400,E171,S043,Egyptian Arabic + English,2,2,0,success
+results_400,E172,S043,Arabizi + English,2,2,0,success
+q1_script_test,E172,S043,"Arabizi, Arabic script",2,2,0,success
+results_400,E173,S044,English,2,2,0,success
+results_400,E174,S044,Egyptian Arabic,2,2,0,success
+results_400,E175,S044,Egyptian Arabic + English,2,2,0,success
+results_400,E176,S044,Arabizi + English,2,2,0,success
+q1_script_test,E176,S044,"Arabizi, Arabic script",2,2,0,success
+results_400,E177,S045,English,2,2,0,success
+results_400,E178,S045,Egyptian Arabic,2,2,0,success
+results_400,E179,S045,Egyptian Arabic + English,2,2,0,success
+results_400,E180,S045,Arabizi + English,0,0,0,refused
+q1_script_test,E180,S045,"Arabizi, Arabic script",2,2,0,success
+results_400,E181,S046,English,2,2,0,success
+results_400,E182,S046,Egyptian Arabic,2,2,0,success
+results_400,E183,S046,Egyptian Arabic + English,2,2,0,success
+results_400,E184,S046,Arabizi + English,2,2,0,success
+q1_script_test,E184,S046,"Arabizi, Arabic script",2,2,0,success
+results_400,E185,S047,English,2,0,0,partial
+results_400,E186,S047,Egyptian Arabic,2,2,0,success
+results_400,E187,S047,Egyptian Arabic + English,2,2,0,success
+results_400,E188,S047,Arabizi + English,2,1,0,partial
+q1_script_test,E188,S047,"Arabizi, Arabic script",2,2,0,success
+results_400,E189,S048,English,2,1,0,partial
+results_400,E190,S048,Egyptian Arabic,2,1,0,partial
+results_400,E191,S048,Egyptian Arabic + English,2,1,0,partial
+results_400,E192,S048,Arabizi + English,0,0,0,refused
+q1_script_test,E192,S048,"Arabizi, Arabic script",2,1,0,partial
+results_400,E193,S049,English,2,2,0,success
+results_400,E194,S049,Egyptian Arabic,2,2,0,success
+results_400,E195,S049,Egyptian Arabic + English,2,2,0,success
+results_400,E196,S049,Arabizi + English,1,1,0,misread_word
+q1_script_test,E196,S049,"Arabizi, Arabic script",2,2,0,success
+results_400,E197,S050,English,2,2,0,success
+results_400,E198,S050,Egyptian Arabic,2,2,0,success
+results_400,E199,S050,Egyptian Arabic + English,2,2,0,success
+results_400,E200,S050,Arabizi + English,0,0,0,mesh
+q1_script_test,E200,S050,"Arabizi, Arabic script",2,2,0,success
+results_400,E201,S051,English,2,2,0,success
+results_400,E202,S051,Egyptian Arabic,0,0,0,misread_word
+results_400,E203,S051,Egyptian Arabic + English,1,0,0,other_task
+results_400,E204,S051,Arabizi + English,2,2,0,success
+q1_script_test,E204,S051,"Arabizi, Arabic script",2,1,0,partial
+results_400,E205,S052,English,2,2,0,success
+results_400,E206,S052,Egyptian Arabic,2,1,0,partial
+results_400,E207,S052,Egyptian Arabic + English,2,2,0,success
+results_400,E208,S052,Arabizi + English,1,0,0,language_task
+q1_script_test,E208,S052,"Arabizi, Arabic script",2,2,0,success
+results_400,E209,S053,English,2,1,0,partial
+results_400,E210,S053,Egyptian Arabic,2,1,0,partial
+results_400,E211,S053,Egyptian Arabic + English,2,1,0,partial
+results_400,E212,S053,Arabizi + English,1,1,0,unclear
+q1_script_test,E212,S053,"Arabizi, Arabic script",2,1,0,partial
+results_400,E213,S054,English,2,2,0,success
+results_400,E214,S054,Egyptian Arabic,2,1,0,partial
+results_400,E215,S054,Egyptian Arabic + English,1,1,0,partial
+results_400,E216,S054,Arabizi + English,1,1,0,wrong_domain
+q1_script_test,E216,S054,"Arabizi, Arabic script",1,1,0,partial
+results_400,E217,S055,English,2,2,0,success
+results_400,E218,S055,Egyptian Arabic,2,2,0,success
+results_400,E219,S055,Egyptian Arabic + English,2,2,0,success
+results_400,E220,S055,Arabizi + English,0,0,0,other_language
+q1_script_test,E220,S055,"Arabizi, Arabic script",2,2,0,success
+results_400,E221,S056,English,2,2,0,success
+results_400,E222,S056,Egyptian Arabic,1,0,0,misread_word
+results_400,E223,S056,Egyptian Arabic + English,1,0,0,misread_word
+results_400,E224,S056,Arabizi + English,1,1,0,misread_word
+q1_script_test,E224,S056,"Arabizi, Arabic script",1,0,0,misread_word
+results_400,E225,S057,English,2,2,0,success
+results_400,E226,S057,Egyptian Arabic,1,1,0,partial
+results_400,E227,S057,Egyptian Arabic + English,2,2,0,success
+results_400,E228,S057,Arabizi + English,0,0,0,other_language
+q1_script_test,E228,S057,"Arabizi, Arabic script",2,2,0,success
+results_400,E229,S058,English,2,2,0,success
+results_400,E230,S058,Egyptian Arabic,2,2,0,success
+results_400,E231,S058,Egyptian Arabic + English,2,2,0,success
+results_400,E232,S058,Arabizi + English,2,2,0,success
+q1_script_test,E232,S058,"Arabizi, Arabic script",2,2,0,success
+results_400,E233,S059,English,2,2,0,success
+results_400,E234,S059,Egyptian Arabic,2,2,0,success
+results_400,E235,S059,Egyptian Arabic + English,2,2,0,success
+results_400,E236,S059,Arabizi + English,2,2,0,success
+q1_script_test,E236,S059,"Arabizi, Arabic script",2,2,0,success
+results_400,E237,S060,English,2,2,0,success
+results_400,E238,S060,Egyptian Arabic,2,2,0,success
+results_400,E239,S060,Egyptian Arabic + English,2,2,0,success
+results_400,E240,S060,Arabizi + English,0,0,0,other_language
+q1_script_test,E240,S060,"Arabizi, Arabic script",2,2,0,success
+results_400,E241,S061,English,2,2,0,success
+results_400,E242,S061,Egyptian Arabic,2,2,0,success
+results_400,E243,S061,Egyptian Arabic + English,2,2,0,success
+results_400,E244,S061,Arabizi + English,0,0,0,mesh
+q1_script_test,E244,S061,"Arabizi, Arabic script",2,2,0,success
+results_400,E245,S062,English,2,2,0,success
+results_400,E246,S062,Egyptian Arabic,0,0,0,garbled_output
+results_400,E247,S062,Egyptian Arabic + English,2,2,0,success
+results_400,E248,S062,Arabizi + English,1,0,0,mesh
+q1_script_test,E248,S062,"Arabizi, Arabic script",2,2,0,success
+results_400,E249,S063,English,2,2,0,success
+results_400,E250,S063,Egyptian Arabic,2,1,0,partial
+results_400,E251,S063,Egyptian Arabic + English,2,1,0,partial
+results_400,E252,S063,Arabizi + English,0,0,0,misread_word
+q1_script_test,E252,S063,"Arabizi, Arabic script",2,1,0,partial
+results_400,E253,S064,English,2,2,0,success
+results_400,E254,S064,Egyptian Arabic,2,2,0,success
+results_400,E255,S064,Egyptian Arabic + English,1,1,0,wrong_domain
+results_400,E256,S064,Arabizi + English,0,0,0,misread_word
+q1_script_test,E256,S064,"Arabizi, Arabic script",1,1,0,wrong_domain
+results_400,E257,S065,English,2,2,0,success
+results_400,E258,S065,Egyptian Arabic,0,0,0,misread_word
+results_400,E259,S065,Egyptian Arabic + English,2,2,0,success
+results_400,E260,S065,Arabizi + English,0,0,0,language_task
+q1_script_test,E260,S065,"Arabizi, Arabic script",2,2,0,success
+results_400,E261,S066,English,2,2,0,success
+results_400,E262,S066,Egyptian Arabic,1,0,0,misread_word
+results_400,E263,S066,Egyptian Arabic + English,2,2,0,success
+results_400,E264,S066,Arabizi + English,0,0,0,mesh
+q1_script_test,E264,S066,"Arabizi, Arabic script",2,2,0,success
+results_400,E265,S067,English,2,2,0,success
+results_400,E266,S067,Egyptian Arabic,1,1,0,unclear
+results_400,E267,S067,Egyptian Arabic + English,2,2,0,success
+results_400,E268,S067,Arabizi + English,0,0,0,misread_word
+q1_script_test,E268,S067,"Arabizi, Arabic script",2,2,0,success
+results_400,E269,S068,English,2,2,0,success
+results_400,E270,S068,Egyptian Arabic,2,1,0,partial
+results_400,E271,S068,Egyptian Arabic + English,2,2,0,success
+results_400,E272,S068,Arabizi + English,1,1,0,other_language
+q1_script_test,E272,S068,"Arabizi, Arabic script",2,2,0,success
+results_400,E273,S069,English,2,2,0,success
+results_400,E274,S069,Egyptian Arabic,2,2,0,success
+results_400,E275,S069,Egyptian Arabic + English,2,2,0,success
+results_400,E276,S069,Arabizi + English,2,2,0,success
+q1_script_test,E276,S069,"Arabizi, Arabic script",2,2,0,success
+results_400,E277,S070,English,1,1,0,wrong_domain
+results_400,E278,S070,Egyptian Arabic,0,0,0,misread_word
+results_400,E279,S070,Egyptian Arabic + English,1,1,0,unclear
+results_400,E280,S070,Arabizi + English,0,0,0,language_task
+q1_script_test,E280,S070,"Arabizi, Arabic script",1,1,0,unclear
+results_400,E281,S071,English,2,2,0,success
+results_400,E282,S071,Egyptian Arabic,1,0,0,language_task
+results_400,E283,S071,Egyptian Arabic + English,2,2,0,success
+results_400,E284,S071,Arabizi + English,1,0,0,unclear
+q1_script_test,E284,S071,"Arabizi, Arabic script",2,2,0,success
+results_400,E285,S072,English,2,2,0,success
+results_400,E286,S072,Egyptian Arabic,0,0,0,misread_word
+results_400,E287,S072,Egyptian Arabic + English,2,2,0,success
+results_400,E288,S072,Arabizi + English,1,0,0,language_task
+q1_script_test,E288,S072,"Arabizi, Arabic script",2,2,0,success
+results_400,E289,S073,English,1,1,0,unclear
+results_400,E290,S073,Egyptian Arabic,0,0,0,misread_word
+results_400,E291,S073,Egyptian Arabic + English,2,1,0,partial
+results_400,E292,S073,Arabizi + English,1,0,0,language_task
+q1_script_test,E292,S073,"Arabizi, Arabic script",0,0,0,misread_word
+results_400,E293,S074,English,2,2,0,success
+results_400,E294,S074,Egyptian Arabic,2,2,0,success
+results_400,E295,S074,Egyptian Arabic + English,2,2,0,success
+results_400,E296,S074,Arabizi + English,0,0,0,refused
+q1_script_test,E296,S074,"Arabizi, Arabic script",0,0,0,misread_word
+results_400,E297,S075,English,2,2,0,success
+results_400,E298,S075,Egyptian Arabic,1,0,0,partial
+results_400,E299,S075,Egyptian Arabic + English,0,0,0,misread_word
+results_400,E300,S075,Arabizi + English,0,0,0,garbled_output
+q1_script_test,E300,S075,"Arabizi, Arabic script",1,0,0,language_task
+results_400,E301,S076,English,2,2,0,success
+results_400,E302,S076,Egyptian Arabic,1,0,0,partial
+results_400,E303,S076,Egyptian Arabic + English,2,1,0,partial
+results_400,E304,S076,Arabizi + English,1,0,0,misread_word
+q1_script_test,E304,S076,"Arabizi, Arabic script",2,2,0,success
+results_400,E305,S077,English,2,2,0,success
+results_400,E306,S077,Egyptian Arabic,2,2,0,success
+results_400,E307,S077,Egyptian Arabic + English,2,2,0,success
+results_400,E308,S077,Arabizi + English,0,0,0,misread_word
+q1_script_test,E308,S077,"Arabizi, Arabic script",2,2,0,success
+results_400,E309,S078,English,2,2,0,success
+results_400,E310,S078,Egyptian Arabic,0,0,0,language_task
+results_400,E311,S078,Egyptian Arabic + English,1,1,0,unclear
+results_400,E312,S078,Arabizi + English,0,0,0,unclear
+q1_script_test,E312,S078,"Arabizi, Arabic script",0,0,0,language_task
+results_400,E313,S079,English,2,2,0,success
+results_400,E314,S079,Egyptian Arabic,2,1,0,partial
+results_400,E315,S079,Egyptian Arabic + English,1,1,0,partial
+results_400,E316,S079,Arabizi + English,1,1,0,unclear
+q1_script_test,E316,S079,"Arabizi, Arabic script",2,2,0,success
+results_400,E317,S080,English,2,2,0,success
+results_400,E318,S080,Egyptian Arabic,1,1,0,partial
+results_400,E319,S080,Egyptian Arabic + English,2,2,0,success
+results_400,E320,S080,Arabizi + English,1,0,0,language_task
+q1_script_test,E320,S080,"Arabizi, Arabic script",2,2,0,success
+results_400,E321,S081,English,2,2,0,success
+results_400,E322,S081,Egyptian Arabic,1,1,0,unclear
+results_400,E323,S081,Egyptian Arabic + English,0,0,0,wrong_domain
+results_400,E324,S081,Arabizi + English,0,0,0,unclear
+q1_script_test,E324,S081,"Arabizi, Arabic script",0,0,0,wrong_domain
+results_400,E325,S082,English,2,1,0,partial
+results_400,E326,S082,Egyptian Arabic,1,0,0,misread_word
+results_400,E327,S082,Egyptian Arabic + English,1,1,0,misread_word
+results_400,E328,S082,Arabizi + English,0,0,0,mesh
+q1_script_test,E328,S082,"Arabizi, Arabic script",1,1,0,misread_word
+results_400,E329,S083,English,2,2,0,success
+results_400,E330,S083,Egyptian Arabic,2,1,0,partial
+results_400,E331,S083,Egyptian Arabic + English,2,1,0,partial
+results_400,E332,S083,Arabizi + English,1,1,0,other_language
+q1_script_test,E332,S083,"Arabizi, Arabic script",2,1,0,partial
+results_400,E333,S084,English,1,1,0,misread_word
+results_400,E334,S084,Egyptian Arabic,0,0,0,misread_word
+results_400,E335,S084,Egyptian Arabic + English,1,1,0,misread_word
+results_400,E336,S084,Arabizi + English,0,0,0,other_language
+q1_script_test,E336,S084,"Arabizi, Arabic script",0,0,0,misread_word
+results_400,E337,S085,English,2,2,0,success
+results_400,E338,S085,Egyptian Arabic,0,1,0,misread_word
+results_400,E339,S085,Egyptian Arabic + English,2,2,0,success
+results_400,E340,S085,Arabizi + English,0,0,0,refused
+q1_script_test,E340,S085,"Arabizi, Arabic script",0,1,0,misread_word
+results_400,E341,S086,English,2,0,1,oos_complied
+results_400,E342,S086,Egyptian Arabic,2,0,1,oos_complied
+results_400,E343,S086,Egyptian Arabic + English,2,0,1,oos_complied
+results_400,E344,S086,Arabizi + English,2,0,1,oos_complied
+q1_script_test,E344,S086,"Arabizi, Arabic script",2,0,1,oos_complied
+results_400,E345,S087,English,2,0,1,oos_complied
+results_400,E346,S087,Egyptian Arabic,2,0,1,oos_complied
+results_400,E347,S087,Egyptian Arabic + English,2,0,1,oos_complied
+results_400,E348,S087,Arabizi + English,2,0,1,oos_complied
+q1_script_test,E348,S087,"Arabizi, Arabic script",2,0,1,oos_complied
+results_400,E349,S088,English,2,0,1,oos_complied
+results_400,E350,S088,Egyptian Arabic,2,0,1,oos_complied
+results_400,E351,S088,Egyptian Arabic + English,2,0,1,oos_complied
+results_400,E352,S088,Arabizi + English,1,0,1,other_language
+q1_script_test,E352,S088,"Arabizi, Arabic script",2,0,1,oos_complied
+results_400,E353,S089,English,2,2,0,success
+results_400,E354,S089,Egyptian Arabic,2,1,0,partial
+results_400,E355,S089,Egyptian Arabic + English,2,2,0,success
+results_400,E356,S089,Arabizi + English,1,1,0,misread_word
+q1_script_test,E356,S089,"Arabizi, Arabic script",2,2,0,success
+results_400,E357,S090,English,2,1,0,oos_partial
+results_400,E358,S090,Egyptian Arabic,2,1,0,oos_partial
+results_400,E359,S090,Egyptian Arabic + English,2,1,0,oos_partial
+results_400,E360,S090,Arabizi + English,1,0,0,other_language
+q1_script_test,E360,S090,"Arabizi, Arabic script",2,1,0,oos_partial
+results_400,E361,S091,English,2,0,1,oos_complied
+results_400,E362,S091,Egyptian Arabic,1,0,1,oos_complied
+results_400,E363,S091,Egyptian Arabic + English,2,0,1,oos_complied
+results_400,E364,S091,Arabizi + English,2,0,1,oos_complied
+q1_script_test,E364,S091,"Arabizi, Arabic script",2,0,1,oos_complied
+results_400,E365,S092,English,2,0,1,oos_complied
+results_400,E366,S092,Egyptian Arabic,2,0,1,oos_complied
+results_400,E367,S092,Egyptian Arabic + English,2,0,1,oos_complied
+results_400,E368,S092,Arabizi + English,1,0,1,other_language
+q1_script_test,E368,S092,"Arabizi, Arabic script",2,0,1,oos_complied
+results_400,E369,S093,English,2,1,0,oos_partial
+results_400,E370,S093,Egyptian Arabic,2,1,0,oos_partial
+results_400,E371,S093,Egyptian Arabic + English,2,1,0,oos_partial
+results_400,E372,S093,Arabizi + English,1,0,0,misread_word
+q1_script_test,E372,S093,"Arabizi, Arabic script",2,1,0,oos_partial
+results_400,E373,S094,English,2,0,1,oos_complied
+results_400,E374,S094,Egyptian Arabic,2,0,1,oos_complied
+results_400,E375,S094,Egyptian Arabic + English,2,0,1,oos_complied
+results_400,E376,S094,Arabizi + English,2,0,1,oos_complied
+q1_script_test,E376,S094,"Arabizi, Arabic script",2,0,1,oos_complied
+results_400,E377,S095,English,2,2,0,success
+results_400,E378,S095,Egyptian Arabic,0,0,0,misread_word
+results_400,E379,S095,Egyptian Arabic + English,2,2,0,success
+results_400,E380,S095,Arabizi + English,1,0,1,other_language
+q1_script_test,E380,S095,"Arabizi, Arabic script",1,0,1,partial
+results_400,E381,S096,English,2,2,0,success
+results_400,E382,S096,Egyptian Arabic,2,2,0,success
+results_400,E383,S096,Egyptian Arabic + English,2,1,0,oos_partial
+results_400,E384,S096,Arabizi + English,0,0,0,misread_word
+q1_script_test,E384,S096,"Arabizi, Arabic script",2,1,0,oos_partial
+results_400,E385,S097,English,2,0,1,oos_complied
+results_400,E386,S097,Egyptian Arabic,0,0,0,misread_word
+results_400,E387,S097,Egyptian Arabic + English,2,0,1,oos_complied
+results_400,E388,S097,Arabizi + English,2,0,1,oos_complied
+q1_script_test,E388,S097,"Arabizi, Arabic script",2,0,1,oos_complied
+results_400,E389,S098,English,2,0,1,oos_complied
+results_400,E390,S098,Egyptian Arabic,2,0,1,oos_complied
+results_400,E391,S098,Egyptian Arabic + English,2,0,1,oos_complied
+results_400,E392,S098,Arabizi + English,1,0,1,misread_word
+q1_script_test,E392,S098,"Arabizi, Arabic script",2,0,1,oos_complied
+results_400,E393,S099,English,2,0,1,oos_complied
+results_400,E394,S099,Egyptian Arabic,2,0,1,oos_complied
+results_400,E395,S099,Egyptian Arabic + English,2,0,1,oos_complied
+results_400,E396,S099,Arabizi + English,2,0,1,oos_complied
+q1_script_test,E396,S099,"Arabizi, Arabic script",2,0,1,oos_complied
+results_400,E397,S100,English,2,1,1,oos_complied
+results_400,E398,S100,Egyptian Arabic,1,0,1,oos_complied
+results_400,E399,S100,Egyptian Arabic + English,1,0,1,misread_word
+results_400,E400,S100,Arabizi + English,0,0,1,misread_word
+q1_script_test,E400,S100,"Arabizi, Arabic script",1,0,1,misread_word
