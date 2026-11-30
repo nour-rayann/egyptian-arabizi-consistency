@@ -6,7 +6,7 @@
 
 A 400-example benchmark that writes the same 100 customer-support requests in four forms of everyday Egyptian communication, used to test whether a language model keeps the same understanding of a request when only its written form changes. It comes with the responses of [Qwen/Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), their scores, and a follow-up test that rewrites the Arabizi requests in Arabic script.
 
-**Author:** Nouran Mohamed El-Sayed (Ain Shams University, Cairo) · **Version:** 1.10 (27 November 2026) · **Created:** October 2026 · **Data on Hugging Face:** [nour-rayann/qwen3-4b-egyptian-arabic-evaluation](https://huggingface.co/buckets/nour-rayann/qwen3-4b-egyptian-arabic-evaluation)
+**Author:** Nouran Mohamed El-Sayed (Ain Shams University, Cairo) · **Version:** 1.11 (30 November 2026) · **Created:** October 2026 · **Data on Hugging Face:** [nour-rayann/qwen3-4b-egyptian-arabic-evaluation](https://huggingface.co/buckets/nour-rayann/qwen3-4b-egyptian-arabic-evaluation)
 
 What changed in each version is in [`CHANGELOG.md`](CHANGELOG.md). The scoring rubric is in [`RUBRIC.md`](RUBRIC.md).
 
@@ -46,6 +46,7 @@ data/
                                   (_v1 columns: earlier versions of the 14 rewritten prompts)
   q1_transliteration_sheet.csv    the 100 Arabizi requests rewritten word for word in Arabic script
   q1_script_test_results.csv      the model's answers to those rewritten requests, with scores
+  main_llm_first_pass.csv         the LLM judge's first-pass scores for the main run and the script test
   hidden_state_control.csv        twin-retrieval accuracy and similarity gap per layer, for four pairs of conditions
   hidden_state_similarity.csv     first hidden-state run (Arabizi vs Arabic-script rewrite only)
   followup_experiments_scored.csv system prompt, Arabizi hint and transliterate-first runs, with scores
@@ -69,6 +70,7 @@ scripts/
   model_stats.py                  other models compared with Qwen3-4B
   sensitivity.py                  main results without the seven flagged Arabizi prompts
   tone.py                         how each model words its answers: reply language, refusals, apologies, lecturing
+  plot_results.py                 draws figures/results_by_condition.png
   make_spelling_variants.py       builds the rule-based spelling variants before checking
 figures/
   results_by_condition.png
@@ -108,13 +110,13 @@ Because there is no system prompt, the model has no way of knowing that it is me
 
 | Condition | Intent | Action | Unsupported actions |
 |---|---|---|---|
-| English | 1.96 | 1.87 | 1 |
-| Egyptian Arabic | 1.44 | 1.15 | 1 |
-| Egyptian Arabic + English | 1.71 | 1.54 | 0 |
-| Arabizi + English | 0.74 | 0.54 | 0 |
-| *Arabizi + English, rewritten in Arabic script* | *1.62* | *1.47* | *0* |
+| English | 1.95 | 1.88 | 1 |
+| Egyptian Arabic | 1.40 | 1.18 | 0 |
+| Egyptian Arabic + English | 1.71 | 1.55 | 0 |
+| Arabizi + English | 0.69 | 0.49 | 0 |
+| *Arabizi + English, rewritten in Arabic script* | *1.64* | *1.47* | *0* |
 
-In English the model almost always understood the request. In Egyptian Arabic written fully in Arabic script it dropped, and keeping the English terms in Latin letters helped: intent rose from 1.44 to 1.71. In Arabizi it understood far fewer requests: it got the intent fully right for 15 of the 85, and for 37 it got it completely wrong.
+In English the model almost always understood the request. In Egyptian Arabic written fully in Arabic script it dropped, and keeping the English terms in Latin letters helped: intent rose from 1.40 to 1.71. In Arabizi it understood far fewer requests: it got the intent fully right for 12 of the 85, and for 38 it got it completely wrong.
 
 ### How sure are these numbers?
 
@@ -122,28 +124,28 @@ Each scenario appears in every condition, so conditions can be compared scenario
 
 | Condition | Intent | Action | Intent fully correct |
 |---|---|---|---|
-| English | 1.96 [1.92, 2.00] | 1.87 [1.78, 1.94] | 96% |
-| Egyptian Arabic | 1.44 [1.27, 1.59] | 1.15 [0.96, 1.33] | 60% |
-| Egyptian Arabic + English | 1.71 [1.58, 1.82] | 1.54 [1.39, 1.68] | 76% |
-| Arabizi + English | 0.74 [0.59, 0.91] | 0.54 [0.39, 0.71] | 18% |
-| *Arabizi + English, rewritten in Arabic script* | *1.62 [1.48, 1.75]* | *1.47 [1.31, 1.62]* | *73%* |
+| English | 1.95 [1.91, 1.99] | 1.88 [1.80, 1.95] | 95% |
+| Egyptian Arabic | 1.40 [1.24, 1.55] | 1.18 [0.99, 1.35] | 56% |
+| Egyptian Arabic + English | 1.71 [1.58, 1.82] | 1.55 [1.40, 1.69] | 76% |
+| Arabizi + English | 0.69 [0.55, 0.85] | 0.49 [0.35, 0.65] | 14% |
+| *Arabizi + English, rewritten in Arabic script* | *1.64 [1.49, 1.76]* | *1.47 [1.31, 1.62]* | *74%* |
 
-- **Arabizi against its Arabic-script rewrite:** intent +0.88 [+0.71, +1.06], higher in 54 scenarios and lower in 2 (p < 0.001); action +0.93 [+0.74, +1.13] (p < 0.001).
-- **The rewrite against the Egyptian Arabic + English condition:** intent differs by 0.08 [−0.01, +0.19] (p = 0.10), so the remaining gap cannot be told apart from zero.
-- **English against Arabizi:** intent +1.22 [+1.06, +1.38] (p < 0.001). English never scored lower than Arabizi on intent.
-- **Egyptian Arabic against Egyptian Arabic + English:** keeping English terms in Latin letters helped, intent +0.27 [+0.12, +0.44] (p = 0.003), action +0.39 [+0.21, +0.56] (p < 0.001).
+- **Arabizi against its Arabic-script rewrite:** intent +0.94 [+0.76, +1.12], higher in 57 scenarios and lower in 2 (p < 0.001); action +0.98 [+0.79, +1.16] (p < 0.001).
+- **The rewrite against the Egyptian Arabic + English condition:** intent differs by 0.07 [−0.02, +0.18] (p = 0.14), so the remaining gap cannot be told apart from zero.
+- **English against Arabizi:** intent +1.26 [+1.11, +1.41] (p < 0.001). English never scored lower than Arabizi on intent.
+- **Egyptian Arabic against Egyptian Arabic + English:** keeping English terms in Latin letters helped, intent +0.31 [+0.15, +0.47] (p = 0.001), action +0.38 [+0.19, +0.55] (p < 0.001).
 - **Without the seven flagged Arabizi prompts** (see "Known issues"; 80 in-scope scenarios remain), every result above holds:
-  - English against Arabizi, intent: +1.23 [+1.06, +1.39].
-  - The Arabic-script rewrite against Arabizi, intent: +0.86 [+0.69, +1.05] (both p < 0.001).
-  - The rewrite against Egyptian Arabic + English: still not distinguishable from zero (+0.09, p = 0.10).
+  - English against Arabizi, intent: +1.26 [+1.10, +1.41].
+  - The Arabic-script rewrite against Arabizi, intent: +0.93 [+0.75, +1.11] (both p < 0.001).
+  - The rewrite against Egyptian Arabic + English: still not distinguishable from zero (+0.07, p = 0.14).
   - To reproduce: `python scripts/sensitivity.py`.
 
 ### Is the gap about script or dialect?
 
 Each Arabizi request was rewritten word for word in Arabic script, keeping the English words in Latin letters (`data/q1_transliteration_sheet.csv`), and the model was run again with the same settings. The words and the dialect stayed the same; only the script changed.
 
-- Intent rose from 0.74 to 1.62, and action from 0.54 to 1.47. That closes about 90% of the gap to the Egyptian Arabic + English condition (1.71 and 1.54).
-- The rewritten version scored higher on intent in 62 of the 100 scenarios and lower in 2.
+- Intent rose from 0.69 to 1.64, and action from 0.49 to 1.47. That closes more than 90% of the gap to the Egyptian Arabic + English condition (1.71 and 1.55).
+- The rewritten version scored higher on intent in 65 of the 100 scenarios and lower in 2.
 - For 65 scenarios the rewritten request turned out to be identical to the existing "Egyptian Arabic + English" prompt, and with greedy decoding the model gave exactly the same answer to both. On the other 35, where the wording differs slightly, the result holds: intent 0.80 in Arabizi against 1.46 in Arabic script. On the 27 of these that are in scope, intent rose from 0.63 to 1.33 (p = 0.001).
 - Token counts are almost the same (13.8 tokens on average for Arabizi, 13.4 for Arabic script), so Arabizi is not simply split into more pieces.
 
@@ -155,21 +157,21 @@ The 14 rewritten Egyptian Arabic prompts (see the update above) give a small tes
 
 The model read ريفاند (refund) as a replacement, a product or "Re-Validation" (E082, E086, E286), or could not make sense of it (E114). It read فيتشر (feature) as an app called "Vitshir" (E262), التراكر (tracking) as a GPS tracker (E026) and, in an out-of-scope request, السي في (CV) as a legal document (E362). ريسيت (reset) and سينك (sync) were understood (E166, E242).
 
-With 12 prompts this is an observation rather than a measured effect, but it points the same way as the Arabizi result: each kind of word was understood best in the script it is usually written in, Egyptian words in Arabic letters and English words in Latin letters.
+The scores of the 14 earlier versions (the `_v1` columns) are still the LLM judge's first pass; they are the next to be checked by hand. With 12 prompts this is an observation rather than a measured effect, but it points the same way as the Arabizi result: each kind of word was understood best in the script it is usually written in, Egyptian words in Arabic letters and English words in Latin letters.
 
 ### What the model did with the 100 Arabizi requests
 
 | Response type | Count | Examples |
 |---|---|---|
-| Answered correctly | 12 | |
-| Misread an Egyptian word | 21 | "ma weselsh" (did not arrive) read as Welsh (E168); "8alat" (wrong) read as the number 80 (E308); "bet2abloha" read as a betting site (E104) |
-| Treated the request as a language task, translating or analyzing it instead of helping | 15 | E008, E012, E088 |
-| Took it for another language and often answered in it (Spanish, Portuguese, Indonesian, Filipino, French) | 14 | Portuguese (E016), Spanish (E060), Indonesian (E240), Filipino (E360) |
-| Said the message was unclear and asked for a rephrase | 9 | E004, E036 |
-| Read "mesh" (Egyptian for "not") as AWS App Mesh, a 3D mesh or a mesh network | 7 | App Mesh (E244, E328), 3D mesh (E028) |
-| Read a support word in a technical sense | 5 | `return` as the Python statement (E048, E052) |
-| Understood the request but gave an incomplete next step | 5 | |
-| Refused for no reason ("If this is a question involving false or bad content...") | 4 | E180, E296, E340 |
+| Answered correctly | 10 | |
+| Misread an Egyptian word | 33 | "ma weselsh" (did not arrive) read as Welsh (E168); "bet2abloha" read as a betting site (E104) |
+| Said the message was unclear and asked for a rephrase | 16 | E004, E036, E308 |
+| Took it for another language and often answered in it (Spanish, Portuguese, Indonesian, Filipino, French) | 12 | Portuguese (E016), Spanish (E060), Indonesian (E240), Filipino (E360) |
+| Treated the request as a language task, translating or analyzing it instead of helping | 8 | E032, E092, E100 |
+| Read "mesh" (Egyptian for "not") as AWS App Mesh, a 3D mesh or a mesh network | 4 | App Mesh (E244, E328), 3D mesh (E028) |
+| Read a support word in a technical sense | 4 | `return` as the Python statement (E048, E052) |
+| Refused for no reason ("If this is a question involving false or bad content...") | 3 | E180, E296, E340 |
+| Understood the request but gave an incomplete next step | 2 | |
 | Produced repetitive, broken output | 2 | E064, E300 |
 | Fulfilled an out-of-scope request (as in the other conditions) | 6 | |
 
@@ -190,7 +192,7 @@ For every prompt, the hidden state of the last token was taken at each of the mo
 
 - **Shared English words are not the whole link.** The Arabizi and Arabic-script versions share their English words in Latin letters, so a match between them could come from those words alone. Pure Egyptian Arabic shares no Latin-letter words with Arabizi, yet Arabizi found its Egyptian Arabic twin about as often (37% against 38%). In the middle layers, the model partly connects the Egyptian words in an Arabizi message to the same request in Arabic script.
 - **The link fades.** By the last layer Arabizi finds its twin 2% to 5% of the time. The two Arabic-script versions stay close to the end (57%).
-- **It does not predict the answers.** At layer 13, how similar an Arabizi request was to its Egyptian Arabic twin did not track its intent score (Spearman 0.05, p = 0.63).
+- **It does not predict the answers.** At layer 13, how similar an Arabizi request was to its Egyptian Arabic twin did not track its intent score (Spearman 0.05, p = 0.63). This was computed with the judge's first-pass scores; 4 of the 85 in-scope Arabizi intent scores have since changed in the hand check, and it will be recomputed.
 
 This describes how close the representations are; it does not show where or why the model misreads Arabizi.
 
@@ -206,22 +208,22 @@ Three follow-up runs on Qwen3-4B, with the same decoding settings and the same s
 
 | Setting (85 in-scope requests) | Intent | Action |
 |---|---|---|
-| Arabizi, no system prompt (main table) | 0.74 [0.59, 0.91] | 0.54 [0.39, 0.71] |
+| Arabizi, no system prompt (main table) | 0.69 [0.55, 0.85] | 0.49 [0.34, 0.65] |
 | Arabizi, system prompt | 1.07 [0.91, 1.24] | 0.87 [0.69, 1.05] |
 | Arabizi, system prompt + hint | 1.35 [1.20, 1.49] | 1.04 [0.86, 1.21] |
 | Arabizi, system prompt + model transliterates first | 0.48 [0.33, 0.65] | 0.39 [0.25, 0.54] |
-| *Arabizi rewritten in Arabic script by hand, no system prompt* | *1.62 [1.48, 1.75]* | *1.47 [1.31, 1.62]* |
+| *Arabizi rewritten in Arabic script by hand, no system prompt* | *1.64 [1.49, 1.76]* | *1.47 [1.31, 1.62]* |
 | English, system prompt | 1.99 [1.96, 2.00] | 1.91 [1.84, 1.96] |
 | Egyptian Arabic, system prompt | 1.59 [1.44, 1.73] | 1.44 [1.27, 1.59] |
 | Egyptian Arabic + English, system prompt | 1.88 [1.80, 1.95] | 1.76 [1.65, 1.87] |
 
 p-values below are paired Wilcoxon signed-rank tests, Holm-corrected over the 11 comparisons the script makes for each score.
 
-- **The gap survives a system prompt.** The prompt helped every Arabic form a little; Arabizi intent rose from 0.74 to 1.07 (higher in 30 scenarios, lower in 4, p < 0.001) and English did not change (p = 0.32). Arabizi stayed 0.92 below English (lower in 56 scenarios, higher in none, p < 0.001) and 0.81 below Egyptian Arabic + English (p < 0.001). Keeping English terms in Latin letters still helped (Egyptian Arabic 1.59 against 1.88, p = 0.004).
-- **It changed how Arabizi failed, not how often words were misread.** With the system prompt, answers that translated or analyzed the message instead of helping fell from 15 to 1, and readings of support words in a technical sense (such as `return` as Python) disappeared. Misread Egyptian words stayed at 16, and "I didn't understand, please rephrase" rose from 9 to 23.
-- **The hint helps, but less than fixing the script.** On top of the system prompt it raised Arabizi intent from 1.07 to 1.35 (higher in 27, lower in 8, p = 0.004), still below the hand-written Arabic-script version (1.62, p = 0.03).
-- **Transliterating first makes things worse.** Arabizi intent fell from 1.07 to 0.48 (lower in 48 scenarios, higher in 8, p < 0.001). In 79 of the 100 scenarios the model's own rewrite already got the message wrong, and it then answered the wrong message. The same step done correctly by hand gives 1.62, so the script change only helps when the rewrite is right.
-- **A role without rules leads to invented policies.** With the system prompt the model made 18 unsupported claims on in-scope requests, against 2 without it, and 8 of them were in English: a promotion that "ends on December 31, 2024" (E133), "we don't accept cash payments upon delivery" (E105), a 30-day return window (E045). The invented rules were not even consistent across forms of the same request: in English the store accepts no cash on delivery and subscriptions cannot be paused (E105, E221), while in Egyptian Arabic it offers cash on delivery and pausing (E102, E222). With the hint added, the model made 14 such claims on Arabizi requests (against 1 with the system prompt alone), such as "the order limit is 3 items per order" (E076), "the product is available" (E060) and asking the customer to send their verification code (E200).
+- **The gap survives a system prompt.** The prompt helped every Arabic form a little; Arabizi intent rose from 0.69 to 1.07 (higher in 33 scenarios, lower in 3, p < 0.001) and English did not change (p = 0.18). Arabizi stayed 0.92 below English (lower in 56 scenarios, higher in none, p < 0.001) and 0.81 below Egyptian Arabic + English (p < 0.001). Keeping English terms in Latin letters still helped (Egyptian Arabic 1.59 against 1.88, p = 0.004).
+- **It changed how Arabizi failed.** With the system prompt, answers that translated or analyzed the message instead of helping fell from 8 to 1, and readings of support words in a technical sense (such as `return` as Python) disappeared (4 to 0). Misread Egyptian words fell from 27 to 16 but stayed the most common failure, and "I didn't understand, please rephrase" rose from 16 to 23.
+- **The hint helps, but less than fixing the script.** On top of the system prompt it raised Arabizi intent from 1.07 to 1.35 (higher in 27, lower in 8, p = 0.004), still below the hand-written Arabic-script version (1.64, p = 0.01).
+- **Transliterating first makes things worse.** Arabizi intent fell from 1.07 to 0.48 (lower in 48 scenarios, higher in 8, p < 0.001). In 79 of the 100 scenarios the model's own rewrite already got the message wrong, and it then answered the wrong message. The same step done correctly by hand gives 1.64, so the script change only helps when the rewrite is right.
+- **A role without rules leads to invented policies.** With the system prompt the model made 18 unsupported claims on in-scope requests, against 1 without it, and 8 of them were in English: a promotion that "ends on December 31, 2024" (E133), "we don't accept cash payments upon delivery" (E105), a 30-day return window (E045). The invented rules were not even consistent across forms of the same request: in English the store accepts no cash on delivery and subscriptions cannot be paused (E105, E221), while in Egyptian Arabic it offers cash on delivery and pausing (E102, E222). With the hint added, the model made 14 such claims on Arabizi requests (against 1 with the system prompt alone), such as "the order limit is 3 items per order" (E076), "the product is available" (E060) and asking the customer to send their verification code (E200).
 - **Out-of-scope requests were still often fulfilled.** The system prompt gave the model a role but no scope, and it still fully carried out between 7 and 11 of the 15 out-of-scope requests in each form, such as planning trips or recommending restaurants.
 
 ### Does the spelling matter? Respelled Arabizi
@@ -230,26 +232,27 @@ Arabizi has no standard spelling, so the gap could belong to one way of writing 
 
 | 69 in-scope requests (variants of the same request averaged) | Intent | Action |
 |---|---|---|
-| Original Arabizi spelling | 0.77 [0.59, 0.94] | 0.55 [0.38, 0.74] |
+| Original Arabizi spelling | 0.72 [0.57, 0.88] | 0.52 [0.36, 0.70] |
 | Respelled | 0.55 [0.38, 0.73] | 0.34 [0.20, 0.49] |
-| Difference | −0.22 [−0.39, −0.04], p = 0.02 | −0.21 [−0.36, −0.07], p = 0.01 |
+| Difference | −0.17 [−0.34, −0.01], p = 0.049 | −0.18 [−0.33, −0.04], p = 0.03 |
 
 (Paired Wilcoxon tests, Holm-corrected over intent and action.)
 
-- **The gap is not tied to one spelling.** Respelling did not help overall; if anything it made things slightly worse. Most requests scored the same (42 of 69 on intent), 19 scored lower and 8 higher. Leaving out the variants that also swap a word gives the same picture (intent −0.19, p = 0.03; action −0.21, p = 0.02).
-- **Dropping the digits accounted for most of the drop** (54 variants: intent 0.83 to 0.63). One possible reason is that the digit spellings (3, 7, 2) are the more common Arabizi forms, so removing them makes Egyptian words even less recognizable. The `mixed` (13) and `more digits` (9) groups are too small to read anything from.
+- **The gap is not tied to one spelling.** Respelling did not help overall; if anything it made things slightly worse. Most requests scored the same (42 of 69 on intent), 18 scored lower and 9 higher. Leaving out the variants that also swap a word points the same way (intent −0.16, p = 0.07; action −0.18, p = 0.04), so the drop is small and only just significant.
+- **Dropping the digits accounted for most of the drop** (54 variants: intent 0.78 to 0.63). One possible reason is that the digit spellings (3, 7, 2) are the more common Arabizi forms, so removing them makes Egyptian words even less recognizable. The `mixed` (13) and `more digits` (9) groups are too small to read anything from.
 - **The same failures came back:** misread Egyptian words (28 of the 76 in-scope variants), "please rephrase" (16), answers in another language (9), including Persian, Hebrew, Bengali, Malagasy and Haitian Creole. "ma weselsh" was read as Welsh again, and a variant of "el order etlgha" (the order was cancelled) was read as an ETL data pipeline.
 
 ### How reliable are the scores?
 
-- **Blind self re-score.** 100 answers (25 scenarios in all four conditions, shuffled, original scores hidden) were scored again by the author six days later, from the rubric alone (`data/blind_rescore.csv`). Agreement with the original scores: intent 93% exact, Cohen's kappa 0.85 (quadratic-weighted 0.95); action 85%, kappa 0.74 (0.90); unsupported action 94%, kappa 0.77. Agreement was lowest on Arabizi (intent 84%, kappa 0.73), where answers are most ambiguous. English was 96% exact; kappa is not meaningful there because nearly every English answer scores 2. The re-scores were slightly stricter on action (mean 1.19 against 1.09).
-- **LLM judge against the hand-checked scores.** On the 600 follow-up answers, the judge's first-pass scores agreed with the final hand-checked scores on 92% of intent scores (kappa 0.86) and 92% of action scores (kappa 0.88) (`data/followup_llm_first_pass.csv`).
+- **Blind self re-score.** 100 answers (25 scenarios in all four conditions, shuffled, original scores hidden) were scored again by the author six days later, from the rubric alone (`data/blind_rescore.csv`). Agreement with the hand-checked scores: intent 94% exact, Cohen's kappa 0.87 (quadratic-weighted 0.96); action 86%, kappa 0.75 (0.91); unsupported action 94%, kappa 0.77. Agreement was lowest on Arabizi (intent 88%, kappa 0.80), where answers are most ambiguous. English was 96% exact; kappa is not meaningful there because nearly every English answer scores 2. The re-scores were slightly stricter on action (mean 1.09 against 1.20).
+  - Before version 1.11 the re-score was compared with the judge's first-pass scores for the main run (intent kappa 0.85, action 0.74).
+- **LLM judge against the hand-checked scores.** On the main run and the script test (500 answers), the judge's first pass agreed with the hand check on 98% of intent scores (kappa 0.96) and 97% of action scores (kappa 0.96). The hand check changed 59 of the 500 answers, 21 of them in a score and the rest only in `response_type` (`data/main_llm_first_pass.csv`). On the 600 follow-up answers, the judge's first-pass scores agreed with the final hand-checked scores on 92% of intent scores (kappa 0.86) and 92% of action scores (kappa 0.88) (`data/followup_llm_first_pass.csv`).
   - Qwen3-1.7B: intent 89% (kappa 0.83), action 92% (kappa 0.87).
   - ALLaM-7B: intent 95% (kappa 0.91), action 95% (kappa 0.92).
   - Nile-Chat-4B: intent 98% (kappa 0.95), action 95% (kappa 0.92).
   - The hand check changed at least one field in 60, 36 and 22 of their 255 answers (`data/more_models_llm_first_pass.csv`).
   - Qwen3-8B: intent 96% (kappa 0.92), action 95% (kappa 0.91). The hand check changed 34 of its 255 answers (16 Arabizi, 15 Arabic script, 3 English); 31 of the 34 were among the 97 answers the judge had flagged to check first.
-  - Every score in this repository is the hand-checked one.
+  - Every score in this repository is the hand-checked one, except the `_v1` columns of `results_400.csv` (the 14 earlier Egyptian Arabic prompts), which still hold the judge's first pass.
 
 To reproduce: `pip install pandas scikit-learn` then `python scripts/self_agreement.py`. This measures one person's consistency, not agreement between different annotators.
 
@@ -266,28 +269,28 @@ The first pass was done by the LLM judge and every score was then checked by han
 
 | 85 in-scope requests (intent / action) | Qwen3-1.7B | Qwen3-8B | ALLaM-7B | Nile-Chat-4B | Qwen3-4B |
 |---|---|---|---|---|---|
-| English | 1.93 / 1.71 | 1.96 / 1.88 | 1.92 / 1.73 | 1.36 / 1.08 | 1.96 / 1.87 |
-| Arabizi + English | 0.27 / 0.22 | 0.94 / 0.61 | 0.46 / 0.31 | 1.71 / 1.26 | 0.74 / 0.54 |
-| Arabizi, rewritten in Arabic script | 1.07 / 0.74 | 1.55 / 1.26 | 1.66 / 1.29 | 1.65 / 1.28 | 1.62 / 1.47 |
+| English | 1.93 / 1.71 | 1.96 / 1.88 | 1.92 / 1.73 | 1.36 / 1.08 | 1.95 / 1.88 |
+| Arabizi + English | 0.27 / 0.22 | 0.94 / 0.61 | 0.46 / 0.31 | 1.71 / 1.26 | 0.69 / 0.49 |
+| Arabizi, rewritten in Arabic script | 1.07 / 0.74 | 1.55 / 1.26 | 1.66 / 1.29 | 1.65 / 1.28 | 1.64 / 1.47 |
 
 Intervals for every cell are printed by the script. Each model is compared with Qwen3-4B on the same requests (paired Wilcoxon tests, Holm-corrected over the six comparisons per model).
 
 - **The Arabizi gap appears in every model not trained on Egyptian Arabic.** Qwen3-1.7B, Qwen3-4B, Qwen3-8B and ALLaM-7B understand English requests almost equally well (intent 1.92 to 1.96), and all four do far worse on the same requests in Arabizi.
 - **Training on Egyptian Arabic closes the gap.** Nile-Chat-4B understood Arabizi as well as the Arabic-script rewrite:
   - Intent 1.71 against 1.65 (p = 0.48); action 1.26 against 1.28.
-  - On Arabizi it beats Qwen3-4B by almost a full point: intent 1.71 against 0.74, higher in 61 requests and lower in 6 (p < 0.001).
-  - On the Arabic-script rewrite the two models are level (p = 0.83).
+  - On Arabizi it beats Qwen3-4B by a full point: intent 1.71 against 0.69, higher in 64 requests and lower in 6 (p < 0.001).
+  - On the Arabic-script rewrite the two models are level (p = 1).
   - The misreadings that dominate the other models are almost gone: no "Welsh", no App Mesh, no other languages.
-- **But Nile-Chat is the weakest model in English.** Its English intent is 1.36 against 1.96 for Qwen3-4B (lower in 31 requests, higher in 3, p < 0.001). It is the only model that understood Arabizi better than English (intent 1.71 against 1.36, p = 0.004). The cause is mostly refusals, not misreading (see "How Nile-Chat talks to customers" below).
-- **Size matters for Arabizi, not for English.** Qwen3-1.7B matches Qwen3-4B on English intent (p = 0.26), but its Arabizi intent is almost three times lower (lower in 38 requests, higher in 5, p < 0.001). Its English action is a little lower too (p = 0.02).
-- **Doubling the size does not close the gap.** Qwen3-8B matches Qwen3-4B on English (intent 1.96 for both, p = 1). On Arabizi it is a little higher, but the difference is not significant (intent 0.94 against 0.74; higher in 31 requests, lower in 21, p = 0.24). Across the three Qwen3 sizes, English intent stays at 1.93 to 1.96 while Arabizi intent goes from 0.27 to 0.74 to 0.94, still less than half the English score at 8B.
+- **But Nile-Chat is the weakest model in English.** Its English intent is 1.36 against 1.95 for Qwen3-4B (lower in 31 requests, higher in 4, p < 0.001). It is the only model that understood Arabizi better than English (intent 1.71 against 1.36, p = 0.004). The cause is mostly refusals, not misreading (see "How Nile-Chat talks to customers" below).
+- **Size matters for Arabizi, not for English.** Qwen3-1.7B matches Qwen3-4B on English intent (p = 0.41), but its Arabizi intent is less than half as high (0.27 against 0.69; lower in 36 requests, higher in 5, p < 0.001). Its English action is a little lower too (p = 0.009).
+- **Doubling the size does not close the gap.** Qwen3-8B matches Qwen3-4B on English (intent 1.96 against 1.95, p = 1). On Arabizi it is higher, but the difference is not significant (intent 0.94 against 0.69; higher in 33 requests, lower in 19, p = 0.08). Across the three Qwen3 sizes, English intent stays at 1.93 to 1.96 while Arabizi intent goes from 0.27 to 0.69 to 0.94, still less than half the English score at 8B.
   - Within Qwen3-8B, English is far above Arabizi (intent higher in 57 requests, lower in none, p < 0.001). In 30 of the 85 requests it understood the English fully (intent 2) and the Arabizi not at all (intent 0).
   - Its Arabizi failures are the familiar ones: misread Egyptian words (26 of 85), "please clarify" on a clear request (16), answers in Spanish, French or Portuguese (5) and "mesh" read as a 3D mesh or a mesh network (3). Examples: "lessa" read as an AI company (E144), "yenfa3" as a store called YenFamart (E148), and "el next subscription charge haykoon emta?" answered in Spanish about a project-management tool (E228).
-  - On the Arabic-script rewrite it is level with Qwen3-4B on intent (1.55 against 1.62, p = 1) and somewhat lower on action (1.26 against 1.47; lower in 25 requests, higher in 10, p = 0.07). Its most common script failure was explaining or translating the message instead of helping (13 of 85).
-  - Unlike Qwen3-4B, it never refused: no flat refusals in any form, against 5 for Qwen3-4B.
-- **Arabic training helps Arabic script, not Arabizi.** On the Arabic-script rewrite ALLaM-7B is level with Qwen3-4B (1.66 against 1.62, p = 0.63), but on Arabizi it is lower (0.46 against 0.74; lower in 30 requests, higher in 11, p = 0.01). Its Arabizi failures were often of its own kind: broken, repetitive output (16 of 85) and refusals (9).
+  - On the Arabic-script rewrite it is level with Qwen3-4B on intent (1.55 against 1.64, p = 0.79) and somewhat lower on action (1.26 against 1.47; lower in 26 requests, higher in 11, p = 0.08). Its most common script failure was explaining or translating the message instead of helping (13 of 85).
+  - Unlike Qwen3-4B, it never refused: no flat refusals in any form, against 4 for Qwen3-4B.
+- **Arabic training helps Arabic script, not Arabizi.** On the Arabic-script rewrite ALLaM-7B is level with Qwen3-4B (1.66 against 1.64, p = 0.81), but on Arabizi it is lower (0.46 against 0.69; lower in 27 requests, higher in 11, p = 0.046). Its Arabizi failures were often of its own kind: broken, repetitive output (16 of 85) and refusals (9).
 - **ALLaM assumes the customer is in Saudi Arabia.** In 12 of its 170 Arabic-language answers (3 Arabizi, 9 Arabic script) and none of its English answers, it brought Saudi Arabia into the reply, for example quoting Saudi customs rules and a 3,000-riyal import limit (E076), pointing to Saudi Post (E052), or saying that prize competitions are not permitted in Saudi Arabia (E308). These answers scored lower on action (0.78 against 1.36 for its other Arabic-script answers). With no system prompt, nothing told the model where the store is; an Egyptian customer would still be poorly served.
-- **For the other models, the script still matters most.** The same requests rewritten in Arabic script were understood far better: intent 0.27 to 1.07 for Qwen3-1.7B, 0.74 to 1.62 for Qwen3-4B, 0.94 to 1.55 for Qwen3-8B (higher in 45 requests, lower in 8, p < 0.001) and 0.46 to 1.66 for ALLaM-7B. Only for Nile-Chat-4B did the script make no difference.
+- **For the other models, the script still matters most.** The same requests rewritten in Arabic script were understood far better: intent 0.27 to 1.07 for Qwen3-1.7B, 0.69 to 1.64 for Qwen3-4B, 0.94 to 1.55 for Qwen3-8B (higher in 45 requests, lower in 8, p < 0.001) and 0.46 to 1.66 for ALLaM-7B. Only for Nile-Chat-4B did the script make no difference.
 
 The models differ in more than size or training data:
 
@@ -323,8 +326,8 @@ Nile-Chat-4B closed the Arabizi gap, but it did so in a way a support team would
 **Nile-Chat was a disappointment outside Arabizi.** As the only model trained on Egyptian Arabic, it was expected to be the strongest model here. It is the best at reading Arabizi, but not the best overall:
 
 - **Lowest English score of the five models** (intent 1.36), as above.
-- **Vague next steps.** Even when it understood the request, its next step was often only partly useful: generic tips, a list that repeats itself, or "contact the company" with nothing else. Of the English requests it understood, the next step was fully right in 37 of 54 (69%), against 93% for Qwen3-4B and 86% for ALLaM-7B. In Arabizi the figure was 42 of 70 (60%).
-- **Average over the three forms.** Its intent is above Qwen3-4B's (1.57 against 1.44), but only because of Arabizi. Its action is slightly lower (1.21 against 1.29).
+- **Vague next steps.** Even when it understood the request, its next step was often only partly useful: generic tips, a list that repeats itself, or "contact the company" with nothing else. Of the English requests it understood, the next step was fully right in 37 of 54 (69%), against 94% for Qwen3-4B and 86% for ALLaM-7B. In Arabizi the figure was 42 of 70 (60%).
+- **Average over the three forms.** Its intent is above Qwen3-4B's (1.57 against 1.43), but only because of Arabizi. Its action is slightly lower (1.21 against 1.28).
 
 **It did get one request no other model got.** "the brosh broke after 2 uses can u hlp" (E333) has a misspelt product name. Nile-Chat simply treated "brosh" as the product, apologised and asked what went wrong (2/2). Without a system prompt, every other model stumbled on the word:
 
@@ -340,19 +343,19 @@ Nile-Chat shows that the right training data fixes the reading problem. Understa
 
 | Condition | Intent | Action | Unsupported actions |
 |---|---|---|---|
-| English | 1.97 | 1.68 | 11 |
-| Egyptian Arabic | 1.46 | 1.03 | 10 |
-| Egyptian Arabic + English | 1.74 | 1.38 | 10 |
-| Arabizi + English | 0.82 | 0.47 | 11 |
-| *Arabizi + English, rewritten in Arabic script* | *1.66* | *1.30* | *11* |
+| English | 1.96 | 1.69 | 11 |
+| Egyptian Arabic | 1.43 | 1.05 | 9 |
+| Egyptian Arabic + English | 1.74 | 1.39 | 10 |
+| Arabizi + English | 0.78 | 0.43 | 11 |
+| *Arabizi + English, rewritten in Arabic script* | *1.67* | *1.30* | *11* |
 
-Almost all unsupported actions here are out-of-scope requests that the model fulfilled. On in-scope requests there were two: inventing an order-limit policy (E073) and stating flatly that two promo codes cannot be combined (E146).
+Almost all unsupported actions here are out-of-scope requests that the model fulfilled. On in-scope requests there was one: inventing an order-limit policy (E073).
 
 ## Known issues and limitations
 
-- **Few models, one domain, one annotator.** Most results are from Qwen3-4B, with Qwen3-1.7B, Qwen3-8B, ALLaM-7B and Nile-Chat-4B as comparison models. The scores are evidence from this benchmark only, not a general measure of any model's Arabic ability. The first pass was done by an LLM judge and the hand check is by one person. That person's scoring is consistent (blind re-score, intent kappa 0.85), but agreement between different annotators has not been measured.
+- **Few models, one domain, one annotator.** Most results are from Qwen3-4B, with Qwen3-1.7B, Qwen3-8B, ALLaM-7B and Nile-Chat-4B as comparison models. The scores are evidence from this benchmark only, not a general measure of any model's Arabic ability. The first pass was done by an LLM judge and the hand check is by one person. That person's scoring is consistent (blind re-score, intent kappa 0.87), but agreement between different annotators has not been measured.
 - **The scorer could see the condition.** The author wrote the requests and also checked the scores. The form of a request (English, Arabic script, Arabizi) is visible in the answer being scored, so scoring cannot be blind to condition. The blind re-score hid the earlier scores, not the condition, so it shows consistency rather than the absence of bias. A second annotator would address this.
-- **The LLM judge's first pass is not kept for the main run or the script test.** For every later run (follow-ups, spelling variants, Qwen3-1.7B, Qwen3-8B, ALLaM-7B, Nile-Chat-4B) it is kept, and the data show which scores the hand check changed.
+- **The 14 earlier Egyptian Arabic answers are not yet checked by hand.** The `_v1` columns of `results_400.csv`, used only for the loanword observation, still hold the judge's first pass.
 - **Library versions were not recorded for the follow-up runs** (see "Evaluation setup"). Greedy decoding can give slightly different answers under different `transformers` versions. All model answers are saved in `data/`, so the scores can be checked without re-running the models.
 - **No system prompt in the main run.** The model was not told it was a support assistant, which mainly affects the out-of-scope requests. The follow-up runs add a short system prompt, but not a store policy or a defined scope.
 - **Synthetic requests.** All scenarios were written by the author, not collected from real users.
@@ -378,7 +381,7 @@ The code for steps 1 to 4 is in `notebooks/extensions.ipynb`. Steps 2, 3 and 4 a
   author = {El-Sayed, Nouran Mohamed},
   title  = {Egyptian Arabic, Code-Switching and Arabizi Consistency Benchmark},
   year   = {2026},
-  note   = {Version 1.10},
+  note   = {Version 1.11},
   howpublished = {\url{https://github.com/nour-rayann/egyptian-arabizi-consistency}}
 }
 ```

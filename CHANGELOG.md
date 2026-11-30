@@ -2,6 +2,36 @@
 
 Version numbers follow `CITATION.cff`. Unless an entry says otherwise, the main tables did not change.
 
+## 1.11 (30 November 2026)
+
+The main Qwen3-4B run and the Arabic-script test (500 answers) were checked by hand against the LLM judge's first pass, and every table now uses the checked scores. No conclusion changed.
+
+- **What the check changed:** 59 of the 500 answers. 21 had a score changed (intent, action or unsupported action), and 38 only their `response_type` label.
+- **Main table (85 in-scope requests, intent / action):**
+
+  | Condition | Before | After |
+  |---|---|---|
+  | English | 1.96 / 1.87 | 1.95 / 1.88 |
+  | Egyptian Arabic | 1.44 / 1.15 | 1.40 / 1.18 |
+  | Egyptian Arabic + English | 1.71 / 1.54 | 1.71 / 1.55 |
+  | Arabizi + English | 0.74 / 0.54 | 0.69 / 0.49 |
+  | Arabizi, rewritten in Arabic script | 1.62 / 1.47 | 1.64 / 1.47 |
+
+- **Main comparisons:** English minus Arabizi, intent +1.22 → +1.26. Arabic-script rewrite minus Arabizi, intent +0.88 → +0.94, which now closes more than 90% of the gap. In-scope unsupported actions: 2 → 1 (E146 was not one).
+- **Failure breakdown, 100 Arabizi requests:** misread Egyptian word 21 → 33, "please clarify" 9 → 16, another language 14 → 12, language task 15 → 8, "mesh" 7 → 4, technical reading 5 → 4, refused 4 → 3, incomplete next step 5 → 2, correct 12 → 10.
+- **Follow-ups:** the system prompt's gain on Arabizi is +0.38 instead of +0.33. With the corrected baseline it also cut misread Egyptian words from 27 to 16, so that line in the README now says it did reduce misreadings. Hand rewrite against hint: p = 0.03 → 0.01.
+- **Spelling test:** original-spelling baseline 0.77 → 0.72 (intent). The drop from respelling is smaller and only just significant (intent −0.17, p = 0.049; action −0.18, p = 0.03). Without the word-swap variants, intent is no longer significant (p = 0.07).
+- **Other models against Qwen3-4B:** Qwen3-8B on Arabizi 0.94 against 0.69, still not significant (p = 0.24 → 0.08). ALLaM-7B on Arabizi still lower (p = 0.01 → 0.046). Qwen3-1.7B and Nile-Chat-4B results unchanged in direction.
+- **Reliability:**
+  - The blind self re-score is now compared with the hand-checked scores: intent 94% (kappa 0.87), action 86% (kappa 0.75), Arabizi intent kappa 0.80 (previously compared with the judge's first pass: intent kappa 0.85).
+  - Judge against the hand check, main run and script test: intent 98% (kappa 0.96), action 97% (kappa 0.96).
+- **Data and code:**
+  - `data/results_400.csv` and `data/q1_script_test_results.csv` hold the hand-checked scores and gain a `changed_in_hand_check` column.
+  - New `data/main_llm_first_pass.csv`: the judge's first-pass scores for those 500 answers. Every run now has a first-pass record, so that limitation is removed.
+  - New `scripts/plot_results.py`, which draws `figures/results_by_condition.png`; both charts are redrawn from the checked scores.
+  - `scripts/self_agreement.py` adds the main-run judge agreement.
+- **Still open:** the 14 earlier Egyptian Arabic answers (`_v1` columns, used only for the loanword observation) are still the judge's first pass, and the hidden-state correlation with intent (Spearman 0.05) was computed before the check. Both are noted in the README.
+
 ## 1.10 (27 November 2026)
 
 Added a fifth model, Qwen3-8B, with every score checked by hand. The main tables did not change.

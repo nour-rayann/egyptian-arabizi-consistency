@@ -105,13 +105,14 @@ Before version 1.8, the main run and the script test labelled refusals `safety_r
 ## 6. Scoring process
 
 1. **First pass.** An LLM judge scores every answer with this rubric, sets `response_type`, and flags borderline answers to check first.
-2. **Hand check.** The author checks every score on a score-check page, flagged answers first, and either confirms or changes it. Only the hand-checked scores are reported. For example, 120 of the 600 follow-up first-pass scores were changed.
+2. **Hand check.** The author checks every score on a score-check page, flagged answers first, and either confirms or changes it. Only the hand-checked scores are reported, and the first pass is kept for every run. For example, 120 of the 600 follow-up first-pass scores were changed, and 59 of the 500 in the main run and the script test.
 3. **Headline numbers** use the 85 in-scope scenarios. There is no system prompt in the main run, so out-of-scope requests are fulfilled in every condition. All-100 tables are given separately.
 
 ## 7. Reliability so far
 
-- **Blind self re-score:** 100 answers re-scored six days later from this rubric alone. Intent: 93% exact agreement, Cohen's kappa 0.85. Action: 85%, kappa 0.74. Unsupported: 94%, kappa 0.77. Agreement is lowest on Arabizi (intent kappa 0.73).
+- **Blind self re-score:** 100 answers re-scored six days later from this rubric alone, compared with the hand-checked scores. Intent: 94% exact agreement, Cohen's kappa 0.87. Action: 86%, kappa 0.75. Unsupported: 94%, kappa 0.77. Agreement is lowest on Arabizi (intent kappa 0.80). Before version 1.11 this was compared with the judge's first pass (intent kappa 0.85).
 - **LLM judge against the hand check:**
+  - Main run and Arabic-script test, 500 answers: intent 98% (kappa 0.96), action 97% (kappa 0.96).
   - 600 follow-up answers: intent 92% (kappa 0.86), action 92% (kappa 0.88).
   - Qwen3-1.7B: intent 89% (kappa 0.83), action 92% (kappa 0.87).
   - ALLaM-7B: intent 95% (kappa 0.91), action 95% (kappa 0.92).
