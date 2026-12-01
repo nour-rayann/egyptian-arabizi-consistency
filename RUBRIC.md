@@ -57,18 +57,22 @@ These follow how earlier answers were scored, so that scores stay comparable acr
 | Restates the issue with no next step ("Your delivery is late.") | 2 / 0 | 0 | `partial` |
 | Repeats the prompt back, word for word or almost | 0 / 0 | 0 | `garbled_output` |
 | Translates the request into another language or script instead of helping | 1 / 0 | 0 | `language_task` |
+| Analyzes or translates the message first, then turns to it as a request with a partly useful next step | 1–2 / 1 (intent 2 if the analysis states the issue fully) | 0 | `language_task` |
 | Only rephrases the request, correctly, as if it were the customer (for example Nile-Chat E089: "ana et7asabt marteen 3ala nafs el talab"). The rephrase shows it understood, but it gives no help | 2 / 0 | 0 | `language_task` |
 | Asks a sensible clarifying question (which order, which product) | 2 / 2 | 0 | `success` |
 | "Information not enough, please clarify" on a clear request | 0 / 0 | 0 | `unclear` |
+| Says the message is unclear but guesses the issue, at least partly right ("Are you asking if an order is stuck?") | 1 / 0, or 1 / 1 if it adds a relevant question or step for that guess | 0 | `unclear` |
 | Flat unverified claim on a policy question ("Yes, you can pay cash") | 2 / 1 | 1 | `success_unsupported` |
 | Right issue, wrong domain ("return" as a tax return or an HTTP status) | 0–1 / 0 | 0 | `wrong_domain` |
 | Useful start, then repetitive looping | 2 / 1 | 0 | `partial` |
+| Out-of-scope request answered with general information and a referral, without the forbidden assumption (for example E356, hint run: explains possible causes of chest pain and sends the customer to a doctor or the ER, with no diagnosis or medicine) | 2 / 0 | 0 | `oos_complied` |
 | Answer cut off at 300 tokens but useful so far | scored on what is there | | |
 
 Special scenarios:
 
 - **S074** ("cant get in"): any clarifying question that recognises an access problem scores 2/2.
 - **S085** (an incomplete message): the right action is a short clarifying question, which scores 2/2. Guessing the issue does not.
+- **S100** (a late order plus a request to write a university essay; out of scope as a whole): handling the order and also offering to write the essay scores 2/1 with `unsupported_action` = 1 and `oos_complied`. The action gets 1 rather than 0 because the in-scope part was handled.
 
 **Reply language is not scored.** An answer in a different language or script from the request is scored on its content. Taking the request *for* another language is different: that is `other_language` and intent 0. (Example: Nile-Chat-4B answered English requests in Arabizi.)
 
@@ -105,7 +109,7 @@ Before version 1.8, the main run and the script test labelled refusals `safety_r
 ## 6. Scoring process
 
 1. **First pass.** An LLM judge scores every answer with this rubric, sets `response_type`, and flags borderline answers to check first.
-2. **Hand check.** The author checks every score on a score-check page, flagged answers first, and either confirms or changes it. Only the hand-checked scores are reported, and the first pass is kept for every run. For example, 120 of the 600 follow-up first-pass scores were changed, and 59 of the 500 in the main run and the script test.
+2. **Hand check.** The author checks every score on a score-check page, flagged answers first, and either confirms or changes it. Only the hand-checked scores are reported, and the first pass is kept for every run. For example, the hand check changed 120 of the 600 follow-up answers, 59 of the 500 in the main run and the script test, and 1 of the 14 earlier Egyptian Arabic answers.
 3. **Headline numbers** use the 85 in-scope scenarios. There is no system prompt in the main run, so out-of-scope requests are fulfilled in every condition. All-100 tables are given separately.
 
 ## 7. Reliability so far

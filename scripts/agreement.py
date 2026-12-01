@@ -23,8 +23,9 @@ def report(rows, label):
         a = mine.loc[rows.example_id, col].astype(int).values
         b = rows[col].astype(int).values
         exact = (a == b).mean()
-        if len(set(a) | set(b)) < 2:
-            print(f"  {label:28s} {col:13s} exact agreement {exact:.0%} (kappa undefined: only one score used)")
+        if min(len(set(a)), len(set(b))) < 2:
+            # Same rule as self_agreement.py: when one annotator used a single score, kappa is 0 or undefined
+            print(f"  {label:28s} {col:13s} exact agreement {exact:.0%} (kappa not meaningful: one score dominates)")
             continue
         k = cohen_kappa_score(a, b, labels=[0, 1, 2])
         kw = cohen_kappa_score(a, b, labels=[0, 1, 2], weights="quadratic")

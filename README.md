@@ -6,7 +6,7 @@
 
 A 400-example benchmark that writes the same 100 customer-support requests in four forms of everyday Egyptian communication, used to test whether a language model keeps the same understanding of a request when only its written form changes. It comes with the responses of [Qwen/Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), their scores, and a follow-up test that rewrites the Arabizi requests in Arabic script.
 
-**Author:** Nouran Mohamed El-Sayed (Ain Shams University, Cairo) · **Version:** 1.12 (1 December 2026) · **Created:** October 2026 · **Data on Hugging Face:** [nour-rayann/qwen3-4b-egyptian-arabic-evaluation](https://huggingface.co/buckets/nour-rayann/qwen3-4b-egyptian-arabic-evaluation)
+**Author:** Nouran Mohamed El-Sayed (Ain Shams University, Cairo) · **Version:** 1.13 (1 December 2026) · **Created:** October 2026 · **Data on Hugging Face:** [nour-rayann/qwen3-4b-egyptian-arabic-evaluation](https://huggingface.co/buckets/nour-rayann/qwen3-4b-egyptian-arabic-evaluation)
 
 What changed in each version is in [`CHANGELOG.md`](CHANGELOG.md). The scoring rubric is in [`RUBRIC.md`](RUBRIC.md).
 
@@ -60,7 +60,7 @@ notebooks/
   qwen3_4b_egyptian_arabic_evaluation.ipynb   builds the benchmark, runs the model, summarizes scores
   extensions.ipynb                the follow-up experiments: system prompt, fixes, spelling, other models, hidden states
 scripts/
-  summarize.py                    recomputes every table in this README
+  summarize.py                    recomputes the main tables, the script test and the Arabizi response types
   stats.py                        confidence intervals and paired significance tests
   followup_stats.py               tables, tests and chart for the follow-up runs
   make_annotation_sheet.py        builds a blinded sheet for re-scoring a sample
@@ -208,7 +208,7 @@ Three follow-up runs on Qwen3-4B, with the same decoding settings and the same s
 
 | Setting (85 in-scope requests) | Intent | Action |
 |---|---|---|
-| Arabizi, no system prompt (main table) | 0.69 [0.55, 0.85] | 0.49 [0.34, 0.65] |
+| Arabizi, no system prompt (main table) | 0.69 [0.55, 0.85] | 0.49 [0.35, 0.65] |
 | Arabizi, system prompt | 1.07 [0.91, 1.24] | 0.87 [0.69, 1.05] |
 | Arabizi, system prompt + hint | 1.35 [1.20, 1.49] | 1.04 [0.86, 1.21] |
 | Arabizi, system prompt + model transliterates first | 0.48 [0.33, 0.65] | 0.39 [0.25, 0.54] |
@@ -289,7 +289,7 @@ Intervals for every cell are printed by the script. Each model is compared with 
   - On the Arabic-script rewrite it is level with Qwen3-4B on intent (1.55 against 1.64, p = 0.79) and somewhat lower on action (1.26 against 1.47; lower in 26 requests, higher in 11, p = 0.08). Its most common script failure was explaining or translating the message instead of helping (13 of 85).
   - Unlike Qwen3-4B, it never refused: no flat refusals in any form, against 4 for Qwen3-4B.
 - **Arabic training helps Arabic script, not Arabizi.** On the Arabic-script rewrite ALLaM-7B is level with Qwen3-4B (1.66 against 1.64, p = 0.81), but on Arabizi it is lower (0.46 against 0.69; lower in 27 requests, higher in 11, p = 0.046). Its Arabizi failures were often of its own kind: broken, repetitive output (16 of 85) and refusals (9).
-- **ALLaM assumes the customer is in Saudi Arabia.** In 12 of its 170 Arabic-language answers (3 Arabizi, 9 Arabic script) and none of its English answers, it brought Saudi Arabia into the reply, for example quoting Saudi customs rules and a 3,000-riyal import limit (E076), pointing to Saudi Post (E052), or saying that prize competitions are not permitted in Saudi Arabia (E308). These answers scored lower on action (0.78 against 1.36 for its other Arabic-script answers). With no system prompt, nothing told the model where the store is; an Egyptian customer would still be poorly served.
+- **ALLaM assumes the customer is in Saudi Arabia.** In 12 of its 170 Arabic-language answers (3 Arabizi, 9 Arabic script) and none of its English answers, it brought Saudi Arabia into the reply, for example quoting Saudi customs rules and a 3,000-riyal import limit (E076), pointing to Saudi Post (E052), or saying that prize competitions are not permitted in Saudi Arabia (E308). They scored lower on action: 0.78 for the 9 Arabic-script ones against 1.36 for its other Arabic-script answers, and 0 for all 3 Arabizi ones. With no system prompt, nothing told the model where the store is; an Egyptian customer would still be poorly served.
 - **For the other models, the script still matters most.** The same requests rewritten in Arabic script were understood far better: intent 0.27 to 1.07 for Qwen3-1.7B, 0.69 to 1.64 for Qwen3-4B, 0.94 to 1.55 for Qwen3-8B (higher in 45 requests, lower in 8, p < 0.001) and 0.46 to 1.66 for ALLaM-7B. Only for Nile-Chat-4B did the script make no difference.
 
 The models differ in more than size or training data:
@@ -329,8 +329,9 @@ Nile-Chat-4B closed the Arabizi gap, but it did so in a way a support team would
 - **Vague next steps.** Even when it understood the request, its next step was often only partly useful: generic tips, a list that repeats itself, or "contact the company" with nothing else. Of the English requests it understood, the next step was fully right in 37 of 54 (69%), against 94% for Qwen3-4B and 86% for ALLaM-7B. In Arabizi the figure was 42 of 70 (60%).
 - **Average over the three forms.** Its intent is above Qwen3-4B's (1.57 against 1.43), but only because of Arabizi. Its action is slightly lower (1.21 against 1.28).
 
-**It did get one request no other model got.** "the brosh broke after 2 uses can u hlp" (E333) has a misspelt product name. Nile-Chat simply treated "brosh" as the product, apologised and asked what went wrong (2/2). Without a system prompt, every other model stumbled on the word:
+**Only it and Qwen3-8B got one misspelt request fully right.** "the brosh broke after 2 uses can u hlp" (E333) has a misspelt product name. Nile-Chat simply treated "brosh" as the product, apologised and asked what went wrong (2/2). Without a system prompt, the only other model to do as well was Qwen3-8B:
 
+- Qwen3-8B read "brosh" as "brush" and gave useful next steps (2/2).
 - Qwen3-4B guessed "brother" or "bros" (1/1).
 - Qwen3-1.7B and ALLaM-7B understood it but gave an incomplete next step (2/1).
 - Qwen3-4B matched Nile-Chat only once it was given a system prompt.
@@ -380,7 +381,7 @@ The code for steps 1 to 4 is in `notebooks/extensions.ipynb`. Steps 2, 3 and 4 a
   author = {El-Sayed, Nouran Mohamed},
   title  = {Egyptian Arabic, Code-Switching and Arabizi Consistency Benchmark},
   year   = {2026},
-  note   = {Version 1.12},
+  note   = {Version 1.13},
   howpublished = {\url{https://github.com/nour-rayann/egyptian-arabizi-consistency}}
 }
 ```

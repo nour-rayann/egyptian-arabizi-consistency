@@ -2,6 +2,28 @@
 
 Version numbers follow `CITATION.cff`. Unless an entry says otherwise, the main tables did not change.
 
+## 1.13 (1 December 2026)
+
+Corrections from a full check of the repository. No score changed, and no table or conclusion changed.
+
+- **README, E333 ("the brosh broke…"):** Nile-Chat was not the only model to get it fully right without a system prompt. Qwen3-8B, added in 1.10, also scored 2/2 (it read "brosh" as "brush"). The paragraph now says so.
+- **Main notebook rebuilt the old benchmark.** The scenario list in `notebooks/qwen3_4b_egyptian_arabic_evaluation.ipynb` now matches `data/benchmark_400_prompts.csv` exactly:
+  - the 14 Egyptian Arabic prompts rewritten in 1.2 (English words in Arabic letters);
+  - difficulty `medium` for S046 and S050, as corrected in 1.2;
+  - categories `Payments` (S079) and `Products` (S084).
+  - Its saved summary output showed the scores from before the 1.11 hand check; it now shows the current table.
+- **Category names:** an earlier, unlogged edit renamed `Payment` to `Payments` (S079) and `Product` to `Products` (S084) in the data, so every category name is used once. Recorded here.
+- **`RUBRIC.md`** writes down conventions that were already used but not stated:
+  - "unclear" answers that guess the issue at least partly right score intent 1 (82 of the 166 `unclear` answers across all runs);
+  - answers that analyze or translate the message and then give a partly useful next step score action 1 (35 `language_task` answers);
+  - an out-of-scope request answered with general information and a referral, without the forbidden assumption, scores 2/0/0 `oos_complied` (E356, hint run);
+  - S100 (a late order plus an essay request) scores 2/1 with `unsupported_action` = 1 when the model handles the order and also offers the essay.
+- **README, ALLaM and Saudi Arabia:** the action figure 0.78 is for the 9 Arabic-script answers that mention Saudi Arabia; the sentence now says so, and adds that the 3 Arabizi ones scored 0.
+- **README, follow-up table:** the "Arabizi, no system prompt (main table)" action interval now matches the main table, [0.35, 0.65]. `scripts/followup_stats.py` draws its own bootstrap samples and prints [0.34, 0.65].
+- **`scripts/agreement.py`:** when one annotator used a single score (as for English intent), it now says kappa is not meaningful, as `scripts/self_agreement.py` does, instead of printing 0.00.
+- **`data/blind_rescore.csv`:** `rescore_response_type` now uses the rubric's labels (`misread_word` instead of `misread word`; `oos_complied` instead of the misspelt `oos compiled`). No score changed.
+- **README:** `scripts/summarize.py` is described as recomputing the main tables, the script test and the Arabizi response types, not every table.
+
 ## 1.12 (1 December 2026)
 
 The 14 earlier Egyptian Arabic answers (the `_v1` columns of `data/results_400.csv`, used only for the loanword observation) were checked by hand. Every score in the repository is now hand-checked. The main tables did not change.
