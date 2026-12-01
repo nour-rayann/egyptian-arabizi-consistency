@@ -499,3 +499,17 @@ results_400,E398,S100,Egyptian Arabic,1,0,1,oos_complied
 results_400,E399,S100,Egyptian Arabic + English,1,0,1,misread_word
 results_400,E400,S100,Arabizi + English,0,0,1,misread_word
 q1_script_test,E400,S100,"Arabizi, Arabic script",1,0,1,misread_word
+results_400_v1,E026,S007,Egyptian Arabic,0,0,0,misread_word
+results_400_v1,E038,S010,Egyptian Arabic,2,1,0,partial
+results_400_v1,E050,S013,Egyptian Arabic,0,0,0,wrong_domain
+results_400_v1,E082,S021,Egyptian Arabic,2,2,0,success
+results_400_v1,E086,S022,Egyptian Arabic,2,2,0,success
+results_400_v1,E114,S029,Egyptian Arabic,2,1,0,partial
+results_400_v1,E166,S042,Egyptian Arabic,2,2,0,success
+results_400_v1,E242,S061,Egyptian Arabic,2,2,0,success
+results_400_v1,E262,S066,Egyptian Arabic,2,2,0,success
+results_400_v1,E286,S072,Egyptian Arabic,2,2,0,success
+results_400_v1,E318,S080,Egyptian Arabic,2,2,0,success
+results_400_v1,E326,S082,Egyptian Arabic,1,0,0,misread_word
+results_400_v1,E350,S088,Egyptian Arabic,2,0,1,oos_complied
+results_400_v1,E362,S091,Egyptian Arabic,2,0,1,oos_complied

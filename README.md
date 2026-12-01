@@ -6,7 +6,7 @@
 
 A 400-example benchmark that writes the same 100 customer-support requests in four forms of everyday Egyptian communication, used to test whether a language model keeps the same understanding of a request when only its written form changes. It comes with the responses of [Qwen/Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), their scores, and a follow-up test that rewrites the Arabizi requests in Arabic script.
 
-**Author:** Nouran Mohamed El-Sayed (Ain Shams University, Cairo) · **Version:** 1.11 (30 November 2026) · **Created:** October 2026 · **Data on Hugging Face:** [nour-rayann/qwen3-4b-egyptian-arabic-evaluation](https://huggingface.co/buckets/nour-rayann/qwen3-4b-egyptian-arabic-evaluation)
+**Author:** Nouran Mohamed El-Sayed (Ain Shams University, Cairo) · **Version:** 1.12 (1 December 2026) · **Created:** October 2026 · **Data on Hugging Face:** [nour-rayann/qwen3-4b-egyptian-arabic-evaluation](https://huggingface.co/buckets/nour-rayann/qwen3-4b-egyptian-arabic-evaluation)
 
 What changed in each version is in [`CHANGELOG.md`](CHANGELOG.md). The scoring rubric is in [`RUBRIC.md`](RUBRIC.md).
 
@@ -46,7 +46,7 @@ data/
                                   (_v1 columns: earlier versions of the 14 rewritten prompts)
   q1_transliteration_sheet.csv    the 100 Arabizi requests rewritten word for word in Arabic script
   q1_script_test_results.csv      the model's answers to those rewritten requests, with scores
-  main_llm_first_pass.csv         the LLM judge's first-pass scores for the main run and the script test
+  main_llm_first_pass.csv         the LLM judge's first-pass scores for the main run, the script test and the 14 earlier Egyptian Arabic answers
   hidden_state_control.csv        twin-retrieval accuracy and similarity gap per layer, for four pairs of conditions
   hidden_state_similarity.csv     first hidden-state run (Arabizi vs Arabic-script rewrite only)
   followup_experiments_scored.csv system prompt, Arabizi hint and transliterate-first runs, with scores
@@ -153,11 +153,11 @@ In this benchmark, then, most of the Arabizi gap comes from the Latin script rat
 
 ### English words written in Arabic letters
 
-The 14 rewritten Egyptian Arabic prompts (see the update above) give a small test in the opposite direction: the same English loanwords, first in Latin letters and then in Arabic letters, with the rest of the sentence unchanged. On the 12 in-scope prompts, intent fell from 1.58 to 1.00 and action from 1.33 to 0.58; intent was lower in 6 prompts and higher in 1.
+The 14 rewritten Egyptian Arabic prompts (see the update above) give a small test in the opposite direction: the same English loanwords, first in Latin letters and then in Arabic letters, with the rest of the sentence unchanged. On the 12 in-scope prompts, intent fell from 1.50 to 1.00 and action from 1.33 to 0.58; intent was lower in 6 prompts and higher in 1.
 
 The model read ريفاند (refund) as a replacement, a product or "Re-Validation" (E082, E086, E286), or could not make sense of it (E114). It read فيتشر (feature) as an app called "Vitshir" (E262), التراكر (tracking) as a GPS tracker (E026) and, in an out-of-scope request, السي في (CV) as a legal document (E362). ريسيت (reset) and سينك (sync) were understood (E166, E242).
 
-The scores of the 14 earlier versions (the `_v1` columns) are still the LLM judge's first pass; they are the next to be checked by hand. With 12 prompts this is an observation rather than a measured effect, but it points the same way as the Arabizi result: each kind of word was understood best in the script it is usually written in, Egyptian words in Arabic letters and English words in Latin letters.
+The scores of the 14 earlier versions (the `_v1` columns) were checked by hand in version 1.12; the check changed one of them (E114, intent 2 to 1). With 12 prompts this is an observation rather than a measured effect, but it points the same way as the Arabizi result: each kind of word was understood best in the script it is usually written in, Egyptian words in Arabic letters and English words in Latin letters.
 
 ### What the model did with the 100 Arabizi requests
 
@@ -252,7 +252,7 @@ Arabizi has no standard spelling, so the gap could belong to one way of writing 
   - Nile-Chat-4B: intent 98% (kappa 0.95), action 95% (kappa 0.92).
   - The hand check changed at least one field in 60, 36 and 22 of their 255 answers (`data/more_models_llm_first_pass.csv`).
   - Qwen3-8B: intent 96% (kappa 0.92), action 95% (kappa 0.91). The hand check changed 34 of its 255 answers (16 Arabizi, 15 Arabic script, 3 English); 31 of the 34 were among the 97 answers the judge had flagged to check first.
-  - Every score in this repository is the hand-checked one, except the `_v1` columns of `results_400.csv` (the 14 earlier Egyptian Arabic prompts), which still hold the judge's first pass.
+  - Every score in this repository is the hand-checked one. For the 14 earlier Egyptian Arabic answers (the `_v1` columns of `results_400.csv`), the judge's first pass agreed with the hand check on 13 of 14; the one change was E114 (`changed_in_hand_check_v1`).
 
 To reproduce: `pip install pandas scikit-learn` then `python scripts/self_agreement.py`. This measures one person's consistency, not agreement between different annotators.
 
@@ -355,7 +355,6 @@ Almost all unsupported actions here are out-of-scope requests that the model ful
 
 - **Few models, one domain, one annotator.** Most results are from Qwen3-4B, with Qwen3-1.7B, Qwen3-8B, ALLaM-7B and Nile-Chat-4B as comparison models. The scores are evidence from this benchmark only, not a general measure of any model's Arabic ability. The first pass was done by an LLM judge and the hand check is by one person. That person's scoring is consistent (blind re-score, intent kappa 0.87), but agreement between different annotators has not been measured.
 - **The scorer could see the condition.** The author wrote the requests and also checked the scores. The form of a request (English, Arabic script, Arabizi) is visible in the answer being scored, so scoring cannot be blind to condition. The blind re-score hid the earlier scores, not the condition, so it shows consistency rather than the absence of bias. A second annotator would address this.
-- **The 14 earlier Egyptian Arabic answers are not yet checked by hand.** The `_v1` columns of `results_400.csv`, used only for the loanword observation, still hold the judge's first pass.
 - **Library versions were not recorded for the follow-up runs** (see "Evaluation setup"). Greedy decoding can give slightly different answers under different `transformers` versions. All model answers are saved in `data/`, so the scores can be checked without re-running the models.
 - **No system prompt in the main run.** The model was not told it was a support assistant, which mainly affects the out-of-scope requests. The follow-up runs add a short system prompt, but not a store policy or a defined scope.
 - **Synthetic requests.** All scenarios were written by the author, not collected from real users.
@@ -381,7 +380,7 @@ The code for steps 1 to 4 is in `notebooks/extensions.ipynb`. Steps 2, 3 and 4 a
   author = {El-Sayed, Nouran Mohamed},
   title  = {Egyptian Arabic, Code-Switching and Arabizi Consistency Benchmark},
   year   = {2026},
-  note   = {Version 1.11},
+  note   = {Version 1.12},
   howpublished = {\url{https://github.com/nour-rayann/egyptian-arabizi-consistency}}
 }
 ```

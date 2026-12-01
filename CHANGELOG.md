@@ -2,6 +2,18 @@
 
 Version numbers follow `CITATION.cff`. Unless an entry says otherwise, the main tables did not change.
 
+## 1.12 (1 December 2026)
+
+The 14 earlier Egyptian Arabic answers (the `_v1` columns of `data/results_400.csv`, used only for the loanword observation) were checked by hand. Every score in the repository is now hand-checked. The main tables did not change.
+
+- **What the check changed:** 1 of the 14. E114 went from intent 2, action 1, `partial` to intent 1, action 1, `misread_word`. The judge's first pass agreed on the other 13.
+- **Loanword observation (12 in-scope prompts):** intent with the English word in Latin letters is 1.50 instead of 1.58, against 1.00 in Arabic letters. Action is unchanged (1.33 against 0.58), and intent is still lower in 6 prompts and higher in 1.
+- **Data:**
+  - `data/results_400.csv` gains a `changed_in_hand_check_v1` column (1 for E114, 0 for the other 13, blank where there is no earlier version).
+  - `data/main_llm_first_pass.csv` gains the judge's first-pass scores for the 14 earlier answers, with `source` = `results_400_v1`. The main-run judge agreement (500 answers) is unchanged.
+- **README:** the limitation "The 14 earlier Egyptian Arabic answers are not yet checked by hand" is removed.
+- **Still open:** the hidden-state correlation with intent (Spearman 0.05) was computed before the 1.11 hand check.
+
 ## 1.11 (30 November 2026)
 
 The main Qwen3-4B run and the Arabic-script test (500 answers) were checked by hand against the LLM judge's first pass, and every table now uses the checked scores. No conclusion changed.
