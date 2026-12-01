@@ -4,8 +4,13 @@ Version numbers follow `CITATION.cff`. Unless an entry says otherwise, the main 
 
 ## 1.13 (1 December 2026)
 
-Corrections from a full check of the repository. No score changed, and no table or conclusion changed.
+Corrections from a full check of the repository, and the hidden-state correlation recomputed with the hand-checked scores. No score, table or conclusion changed.
 
+- **Hidden-state correlation recomputed.** The control cell of `notebooks/extensions.ipynb` was run again on Qwen3-4B with the hand-checked scores. At layer 13, the similarity between an Arabizi request and its Egyptian Arabic twin still does not track its intent score: Spearman 0.03 (p = 0.73), against 0.05 (p = 0.63) with the judge's first-pass scores. The hidden states came out identical: `data/hidden_state_control.csv` and `data/hidden_state_similarity.csv` match the earlier run exactly. This closes the item left open in 1.11 and 1.12, so every number in the repository now uses the hand-checked scores.
+- **Correction note.** The README now opens with a correction, like the one from October: earlier versions said every score had been checked by hand, but the 500 main-run and script-test scores and the 14 earlier Egyptian Arabic answers were the judge's first pass until 1.11 and 1.12. The 1.11 entry described the check but did not say the earlier claim was wrong.
+- **How the hand check worked is now stated.** The judge's score was shown during the hand check and the author confirmed or changed it. This is now said in the README's "Who scored", in `RUBRIC.md` and as a new limitation: the checked scores are not independent of the judge.
+- **CHANGELOG 1.8:** the garbled line "the hand-check record exists only for all except Qwen3-4B" is corrected. At 1.8 the main run had no first-pass record because it had not been checked by hand at all.
+- **New finding, ALLaM-7B in English:** after the 1.11 hand check, its English action is significantly below Qwen3-4B's (1.73 against 1.88, p = 0.047; it was p = 0.057 before). The README now reports it: intent is level, but its next steps were incomplete or rested on invented policies, mostly on payment, price and subscription questions.
 - **README, E333 ("the brosh broke…"):** Nile-Chat was not the only model to get it fully right without a system prompt. Qwen3-8B, added in 1.10, also scored 2/2 (it read "brosh" as "brush"). The paragraph now says so.
 - **Main notebook rebuilt the old benchmark.** The scenario list in `notebooks/qwen3_4b_egyptian_arabic_evaluation.ipynb` now matches `data/benchmark_400_prompts.csv` exactly:
   - the 14 Egyptian Arabic prompts rewritten in 1.2 (English words in Arabic letters);
@@ -121,7 +126,7 @@ Housekeeping. No scores changed.
 - **README:** "Evaluation setup" records the hardware (Colab, T4) and the library versions recovered for the main run.
 - **README:**
   - The model settings for every run are in "Evaluation setup".
-  - New limitations: the scorer could see the condition, and the hand-check record exists only for all except Qwen3-4B.
+  - New limitations: the scorer could see the condition, and there was no first-pass record for the main Qwen3-4B run and the script test. (Corrected in 1.13: this entry implied those 500 scores had been checked by hand. They were still the judge's first pass and were first checked by hand in 1.11.)
   - Link to the Hugging Face copy of the data.
   - The update notes moved here.
 
