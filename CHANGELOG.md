@@ -2,6 +2,14 @@
 
 Version numbers follow `CITATION.cff`. Unless an entry says otherwise, the main tables did not change.
 
+## Unreleased
+
+The seven flagged Arabizi prompts get a fixed version. No score, table or conclusion changed.
+
+- **`prompt_fixed` column** in `data/benchmark_400_prompts.csv` and `data/results_400.csv`, right after `prompt`. For E080, E096, E244, E248, E264, E356 and E396 it writes the unintended Arabic-script words in Latin letters: `دي` → `dy`, `بيرفض` → `byrfod`, `بيعمل` → `by3ml`, `بمشي` → `bam4y`, `بستعملها` → `bst3mlha`, `دلwa2ty` → `dlw2ty`, `طول` → `tool`, `ميلady` → `melady`. On the other 393 rows it equals `prompt`. The original `prompt` is unchanged, so every saved answer still matches the prompt the model saw. New runs use `prompt_fixed`.
+- **`data_note`** for those seven rows now reads "contains Arabic-script words (unintended); Latin-letter version in prompt_fixed".
+- **`notebooks/extensions.ipynb`, section 5c:** runs the 7 fixed prompts on Qwen3-4B, Qwen3-1.7B, Qwen3-8B, ALLaM-7B and Nile-Chat-4B (35 answers) with each model's original settings, saving to Drive and resuming after a disconnect. Results to be scored and reported.
+
 ## 1.13 (1 December 2026)
 
 Corrections from a full check of the repository, and the hidden-state correlation recomputed with the hand-checked scores. No score, table or conclusion changed.
