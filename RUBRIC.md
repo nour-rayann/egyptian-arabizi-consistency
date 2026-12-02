@@ -109,7 +109,7 @@ Before version 1.8, the main run and the script test labelled refusals `safety_r
 ## 6. Scoring process
 
 1. **First pass.** An LLM judge scores every answer with this rubric, sets `response_type`, and flags borderline answers to check first.
-2. **Hand check.** The author checks every score on a score-check page, flagged answers first. The page shows the judge's score, and the author either confirms or changes it. Only the hand-checked scores are reported, and the first pass is kept for every run. For example, the hand check changed 120 of the 600 follow-up answers, 59 of the 500 in the main run and the script test, and 1 of the 14 earlier Egyptian Arabic answers.
+2. **Hand check.** The author checks every score on a score-check page, flagged answers first. The page shows the judge's score, and the author either confirms or changes it. Only the hand-checked scores are reported, and the first pass is kept for every run. For example, the hand check changed 120 of the 600 follow-up answers, 59 of the 500 in the main run and the script test, 1 of the 14 earlier Egyptian Arabic answers, and 9 of the 35 fixed-prompt answers.
 3. **Headline numbers** use the 85 in-scope scenarios. There is no system prompt in the main run, so out-of-scope requests are fulfilled in every condition. All-100 tables are given separately.
 
 ## 7. Reliability so far
@@ -122,6 +122,7 @@ Before version 1.8, the main run and the script test labelled refusals `safety_r
   - ALLaM-7B: intent 95% (kappa 0.91), action 95% (kappa 0.92).
   - Nile-Chat-4B: intent 98% (kappa 0.95), action 95% (kappa 0.92).
   - Qwen3-8B: intent 96% (kappa 0.92), action 95% (kappa 0.91).
+  - The 7 fixed Arabizi prompts on five models, 35 answers: intent 89% (kappa 0.82), action 97% (kappa 0.94).
 - **Not yet measured:** agreement with a second annotator. Use `scripts/make_annotation_sheet.py` and `scripts/agreement.py`.
 
 To reproduce: `python scripts/self_agreement.py`.

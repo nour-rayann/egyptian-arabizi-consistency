@@ -6,7 +6,7 @@
 
 A 400-example benchmark that writes the same 100 customer-support requests in four forms of everyday Egyptian communication, used to test whether a language model keeps the same understanding of a request when only its written form changes. It comes with the responses of [Qwen/Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), their scores, and a follow-up test that rewrites the Arabizi requests in Arabic script.
 
-**Author:** Nouran Mohamed El-Sayed (Ain Shams University, Cairo) · **Version:** 1.13 (1 December 2026) · **Created:** October 2026 · **Data on Hugging Face:** [nour-rayann/qwen3-4b-egyptian-arabic-evaluation](https://huggingface.co/buckets/nour-rayann/qwen3-4b-egyptian-arabic-evaluation)
+**Author:** Nouran Mohamed El-Sayed (Ain Shams University, Cairo) · **Version:** 1.14 (2 December 2026) · **Created:** October 2026 · **Data on Hugging Face:** [nour-rayann/qwen3-4b-egyptian-arabic-evaluation](https://huggingface.co/buckets/nour-rayann/qwen3-4b-egyptian-arabic-evaluation)
 
 What changed in each version is in [`CHANGELOG.md`](CHANGELOG.md). The scoring rubric is in [`RUBRIC.md`](RUBRIC.md).
 
@@ -58,6 +58,8 @@ data/
   followup_llm_first_pass.csv     the LLM judge's first-pass scores for the 600 follow-up answers
   more_models_llm_first_pass.csv  the LLM judge's first-pass scores for the other models
   more_models_scored.csv          other models' answers to the in-scope requests, with scores (Qwen3-1.7B, ALLaM-7B, Nile-Chat-4B, Qwen3-8B)
+  fixed_prompts_scored.csv        all five models' answers to the 7 fixed Arabizi prompts (prompt_fixed), with scores and the original answers' scores
+  fixed_prompts_llm_first_pass.csv the LLM judge's first-pass scores for those 35 answers
 notebooks/
   qwen3_4b_egyptian_arabic_evaluation.ipynb   builds the benchmark, runs the model, summarizes scores
   extensions.ipynb                the follow-up experiments: system prompt, fixes, spelling, other models, the 7 fixed Arabizi prompts, hidden states
@@ -71,6 +73,7 @@ scripts/
   spelling_stats.py               tables and tests for the spelling-variation test
   model_stats.py                  other models compared with Qwen3-4B
   sensitivity.py                  main results without the seven flagged Arabizi prompts
+  fixed_prompts_stats.py          the seven flagged prompts, original against fixed, on five models
   tone.py                         how each model words its answers: reply language, refusals, apologies, lecturing
   plot_results.py                 draws figures/results_by_condition.png
   make_spelling_variants.py       builds the rule-based spelling variants before checking
@@ -367,7 +370,17 @@ Almost all unsupported actions here are out-of-scope requests that the model ful
 
 These rows are flagged in the `data_note` column and their `prompt` was not changed, so the scores match the prompts the model saw. Leaving those scenarios out does not change any conclusion (see "How sure are these numbers?").
 
-A Latin-letter version of each is in the new `prompt_fixed` column of `data/benchmark_400_prompts.csv` and `data/results_400.csv` (for example, `بيرفض` → `byrfod` in E096; E264 has two words fixed). On the other 393 rows `prompt_fixed` is the same as `prompt`. **Every new run uses `prompt_fixed`.** The 7 fixed prompts are being run on all five models (section 5c of `notebooks/extensions.ipynb`) to check whether the stray Arabic-script words made Arabizi look easier; the results will be reported here once scored.
+A Latin-letter version of each is in the `prompt_fixed` column of `data/benchmark_400_prompts.csv` and `data/results_400.csv` (for example, `بيرفض` → `byrfod` in E096; E264 has two words fixed). On the other 393 rows `prompt_fixed` is the same as `prompt`. **Every new run uses `prompt_fixed`.**
+
+**The fixed versions do not score higher.** The 7 fixed prompts were run on all five models with each model's original settings (35 answers, checked by hand; `data/fixed_prompts_scored.csv`, section 5c of `notebooks/extensions.ipynb`). On the 25 in-scope answers (5 prompts × 5 models), intent was 0.76 with the original prompts and 0.60 with the fixed ones (higher in 3, lower in 7, p = 0.33); action was 0.56 and 0.48 (higher in 3, lower in 4, p = 0.53). With 5 prompts per model this says nothing about any single model, but it rules out the worry that the stray Arabic-script words made Arabizi look easier. The main tables therefore keep the original prompts.
+
+Writing those words in Latin letters brought misreadings of its own, like the respelled requests in "Does the spelling matter?":
+- `tool` (طول, "all day") was read as the English word, "a chest pain tool" (E356, Qwen3-4B and Qwen3-1.7B);
+- `melady` (birthday) was read as "melody" (E396, Qwen3-4B);
+- `by3ml` became a company called "3ML" (E244, Qwen3-4B and Qwen3-1.7B), and `byrfod` became RFID (E096, Qwen3-1.7B);
+- Nile-Chat-4B repeated E244 back word for word, after answering the original correctly.
+
+In the other direction, Qwen3-8B understood E264 fully (intent 0 → 2). To reproduce: `python scripts/fixed_prompts_stats.py`.
 
 ## Next steps
 
@@ -387,7 +400,7 @@ The code for steps 1 to 4 is in `notebooks/extensions.ipynb`. Steps 2, 3 and 4 a
   author = {El-Sayed, Nouran Mohamed},
   title  = {Egyptian Arabic, Code-Switching and Arabizi Consistency Benchmark},
   year   = {2026},
-  note   = {Version 1.13},
+  note   = {Version 1.14},
   howpublished = {\url{https://github.com/nour-rayann/egyptian-arabizi-consistency}}
 }
 ```

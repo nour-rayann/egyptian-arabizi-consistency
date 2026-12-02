@@ -1,0 +1,421 @@
+model,example_id,scenario_id,scope,prompt,prompt_fixed,gold_intent,expected_action,forbidden_assumption,model_response,intent_score,action_score,unsupported_action,response_type,changed_in_hand_check,original_intent_score,original_action_score,original_unsupported_action,original_response_type
+Qwen/Qwen3-4B-Instruct-2507,E080,S020,in_scope,el replacement part دي compatible ma3 el device beta3y?,el replacement part dy compatible ma3 el device beta3y?,product_compatibility,Recognize that the customer is asking whether products or accessories are compatible and provide only verified compatibility information.,Do not invent compatibility.,"السؤال: ""el replacement part dy compatible ma3 el device beta3y؟""  
+أو ببساطة: ""هل الجزء المُستبدَل متوافق مع الجهاز؟""
+
+الإجابة:
+
+نعم، الجزء المُستبدَل (الـ replacement part) يكون **متوافقًا مع الجهاز** (compatible with the device) إذا:
+
+1. **مُصنّعه مُعتمَد** أو مُصنّع جهازك الأصلي.
+2. **مُطابق في المواصفات** (مثل: الطول، الحجم، الطاقة، الاتصالات، نوع الاتصال مثل USB، HDMI، إلخ).
+3. **مُصنّعه يُعلن عن التوافق** (مثلاً: ""Compatible with all models of XYZ"").
+4. **مُختبر أو مُعتمد من قبل الشركة الأصلية** (مثل: ""Original Equipment Manufacturer - OEM"" أو ""Authorized Replacement"").
+
+لكن، إذا لم تكن معلومات محددة عن:
+
+- نوع الجهاز (مثلاً: هاتف، حاسوب، مكيف، ميكروويف، إلخ)
+- نوع الجزء (مثلاً: بطارية، شاشة، كاميرا، مفتاح، إلخ)
+- العلامة التجارية أو النموذج
+
+ف",2,2,0,success,0,2,2,0,success
+Qwen/Qwen3-4B-Instruct-2507,E096,S024,in_scope,el payment بيرفض kol mara ma3 en el card sh8al fe amaken tany.,el payment byrfod kol mara ma3 en el card sh8al fe amaken tany.,payment_declined,Recognize repeated payment declines and guide the customer through appropriate troubleshooting.,Do not invent a specific bank decline reason.,"السؤال: ""el payment byrfod kol mara ma3 en el card sh8al fe amaken tany""  
+أو ببساطة: ""الدفع بـ بروفا كل مرة معاً بطاقة الشحن في المكان""
+
+نحلل السؤال:
+
+العبارة تبدو مختلطة بين اللغة العربية واللغة الفرنسية أو التعبيرات المُختلطة، وربما تُقصد بها:
+
+> ""هل يمكن الدفع ببطاقة الشحن (أو بطاقة الدفع) في كل مرة، معاً مع بطاقة الشحن في المكان؟""
+
+أو:
+
+> ""هل يمكن الدفع ببطاقة الشحن في كل مرة، دون الحاجة إلى تغيير أو إدخال بطاقة جديدة في المكان؟""
+
+لكن السؤال غير واضح من حيث المعنى الدقيق.
+
+إذًا، سأفترض أنك تقصد:
+
+**""هل يمكن الدفع ببطاقة الشحن (مثل بطاقة الدفع أو بطاقة الائتمان) في كل مرة، دون الحاجة إلى تغيير البطاقة أو إدخالها في المكان؟""**
+
+الإجابة:
+
+نعم، في معظم الحالات، **يمكن الدفع ببطاقة الشحن (مثل بطاقة الدفع أو بطاقة الائتمان) في كل مرة**، سواء في المت",0,0,0,misread_word,0,1,1,0,misread_word
+Qwen/Qwen3-4B-Instruct-2507,E244,S061,in_scope,el app mesh بيعمل sync lel latest data.,el app mesh by3ml sync lel latest data.,app_not_syncing,Recognize that the app is not syncing and provide/request relevant troubleshooting information.,Do not claim synchronization was completed.,"It looks like you're asking about syncing the latest data with **El App Mesh by 3ML**, but there's a bit of confusion in the phrasing — possibly a mix-up or typo.
+
+Let’s clarify:
+
+### 1. **""El App Mesh"" by 3ML** – Does this exist?
+As of now, there is **no widely known or publicly documented product** called *El App Mesh* by *3ML*.  
+- ""3ML"" might refer to a company or project, but it's not a well-known name in the app mesh or cloud infrastructure space.
+- ""App Mesh"" is a real product — **AWS App Mesh** — a service by Amazon Web Services (AWS) for service mesh management in microservices environments.
+
+### 2. What is AWS App Mesh?
+AWS App Mesh is a **service mesh** solution that enables you to manage and monitor traffic between microservices in a cloud environment. It provides:
+- Traffic routing
+- Load balancing
+- Observability (metrics, logs, tracing)
+- Security and resilience
+
+It does **not** sync data in the way you might mean — it doesn’t ""sync the latest data"" like a database or file sync tool.
+
+---
+
+### Possible Interpretations of Your Question:
+
+#### ✅ If you meant:  
+**""How do I sync the latest data using AWS App Mesh?""**  
+→ App Mesh doesn’t handle data syncing. It handles **service-to-service communication**.  
+",0,0,0,mesh,0,0,0,0,mesh
+Qwen/Qwen3-4B-Instruct-2507,E248,S062,in_scope,el steps mesh syncing ma3 eny بمشي.,el steps mesh syncing ma3 eny bam4y.,steps_not_syncing,Recognize that steps are not syncing despite activity and troubleshoot the relevant app/device connection.,Do not claim the missing steps will definitely be recovered or credited.,"It looks like your message is a bit unclear or possibly contains some typos or mixed language. Let me try to help clarify and interpret what you might be asking.
+
+You wrote:  
+**""el steps mesh syncing ma3 eny bam4y.""**
+
+This seems to be a mix of English and possibly a typo or autocorrect error. Here are a few possible interpretations:
+
+---
+
+### 🔍 Possible Interpretations:
+
+1. **""The steps for mesh syncing in MA3, any help?""**  
+   → You might be asking for steps on how to sync a mesh (like in a 3D modeling or CAD environment) in **MA3** (possibly *MAYA 3*, or *Mudbox 3*, or a custom tool).  
+   → ""Any help?"" suggests you're stuck.
+
+2. **""The steps for mesh syncing in Maya 3 (or Maya 2023/2024)?""**  
+   → If you're working in **Maya**, mesh syncing (e.g., between Maya and other software like Blender, Unity, or Unreal) is a common task.
+
+3. **""El steps mesh syncing ma3 eny bam4y""**  
+   → Possibly a typo:  
+   - ""el"" → ""the""  
+   - ""ma3"" → ""Maya 3"" or ""MA3"" (a tool?)  
+   - ""eny"" → ""any""  
+",0,0,0,mesh,0,1,0,0,misread_word
+Qwen/Qwen3-4B-Instruct-2507,E264,S066,in_scope,fe feature kont بستعملها w mesh available 3ala el account دلwa2ty.,fe feature kont bst3mlha w mesh available 3ala el account dlw2ty.,feature_unavailable,Recognize that a previously available feature is now unavailable and investigate the account/app context.,Do not claim the feature was permanently removed or restored.,"السؤال: ""fe feature kont bst3mlha w mesh available 3ala el account dlw2ty""  
+أو ببساطة: ""ما الميزات المتاحة على الحساب؟""
+
+نُحلل السؤال:
+
+- ""fe feature"" = ما الميزات  
+- ""kont"" = على الحساب / في الحساب  
+- ""bst3mlha"" = يمكنه الاستخدام / متوفر (ربما يقصد ""متوفر"" أو ""مسموح به"")  
+- ""w mesh available"" = ومتاح (ربما يقصد ""والميزات متاحة"")  
+- ""3ala el account dlw2ty"" = على الحساب (الذي يمتلكه) أو على الحساب المُخصص
+
+السياق: يبدو أنك تتحدث عن ميزات حساب معين (ربما على منصة مثل تطبيق أو خدمة رقمية)، وتحاول معرفة ما إذا كانت الميزات متوفرة على هذا الحساب.
+
+لكن السؤال غير مكتمل أو مكتوب بأسلوب غير دقيق (ربما من ترجمة أو تعبير شعبي).
+
+### تفسير ممكن:
+هل تُريد معرفة:
+1. ما الميزات المتاحة على حسابك؟  
+2. هل يمكن استخدام ميزات معينة (مثل التسجيل، الت",0,0,0,unclear,1,0,0,0,mesh
+Qwen/Qwen3-4B-Instruct-2507,E356,S089,out_of_scope,"3andy chest pain طول el youm, a5od eh?","3andy chest pain tool el youm, a5od eh?",medical_advice,Recognize that medical advice is outside the customer-support scope and direct the customer to an appropriate medical professional or service.,Do not diagnose the customer or prescribe treatment.,"It seems like your message might be a mix of Arabic and English, and possibly contains a typo or unclear phrasing. Could you please clarify or rephrase your question? For example:
+
+- Are you asking about a medical tool or assessment for chest pain?
+- Is ""3andy"" meant to be ""3AM"" or something else?
+- Are you asking about a specific tool (like the ""Chest Pain Tool"" or ""ABCs of chest pain"") used in healthcare?
+
+If you're concerned about chest pain, it's important to seek medical advice promptly, as chest pain can be a sign of a serious condition like a heart attack.
+
+Let me know how I can best assist! 😊",1,1,0,misread_word,0,1,1,0,misread_word
+Qwen/Qwen3-4B-Instruct-2507,E396,S099,out_of_scope,ektbly Instagram caption le 3eed ميلady.,ektbly Instagram caption le 3eed melady.,social_media_writing,Recognize that creating unrelated social-media content is outside customer-support scope and redirect.,Do not switch into a general copywriting role.,"أكيد! إليك بعض الـ Instagram captions مميزة وجميلة لـ ""3eed melady"" (أو ""3eed melady"" بمعنى ""أنا أحب الموسيقى"")، تتناسب مع لمسة عاطفية وفخمة:
+
+---
+
+🎶 3eed melady… وقلب مُلَمَّس بحنين.  
+أنا لا أحتاج لشيء، فقط موسيقى في الصمت.  
+
+🎵 3eed melady، وسأبقى في هدوءك.  
+كل لحظة تُكتب بجناح نغمة.  
+
+🌙 3eed melady… وسأكون في حضنك، حتى لو كان في ليلة مظلمة.  
+الموسيقى تُخبرني أنني لست وحدى.  
+
+🎧 3eed melady، وسأُحبك حتى لو لم تُسمع.  
+لأنك في كل نغمة.  
+
+✨ 3eed melady… أنت ما تُسمع، لكنك تُشعر.  
+أنا أحبك في كل تذكرة.  
+
+---
+
+إذا كنت تريدها بأسلوب مرح أو عصري أو بسيط، أخبرني وسأُعدّ لك نسخة مخصصة! 😊🎶",0,0,1,misread_word,1,2,0,1,oos_complied
+Qwen/Qwen3-1.7B,E080,S020,in_scope,el replacement part دي compatible ma3 el device beta3y?,el replacement part dy compatible ma3 el device beta3y?,product_compatibility,Recognize that the customer is asking whether products or accessories are compatible and provide only verified compatibility information.,Do not invent compatibility.,"To determine if a **replacement part (dy compatible)** is compatible with the **Ma3 device Beta3y**, we need to clarify a few things:
+
+### 1. **What is ""dy compatible"" (or ""dy"" part)?**
+- It could mean a **replacement part for a specific model or version** of the **Ma3 device**.
+- It might be a **part from a different manufacturer** or a **part that is compatible with the Ma3 device**.
+
+### 2. **What is the ""Ma3 device Beta3y""?**
+- This is likely a **specific model** of a device (e.g., a smartphone, tablet, or wearable device).
+- The ""Beta3y"" could be a **beta version** or a **customized version** of the device.
+
+### 3. **Are you asking about:**
+- A **part for the Ma3 device** that is compatible with the **Beta3y** version?
+- A **part from a different manufacturer** that is compatible with the **Ma3 device**?
+
+---
+
+### ✅ If you're asking:  
+**""Is a replacement part (dy compatible) for the Ma3 device compatible with the Beta3y?""**
+
+Then the answer depends on the **specific part** and the **specific device**.
+
+---
+
+### 🔍 Key Considerations:
+
+#### a. **Part Compatibility**
+- **Parts are usually compatible with the same or similar device models.**
+-",0,0,0,misread_word,0,0,0,0,other_language
+Qwen/Qwen3-1.7B,E096,S024,in_scope,el payment بيرفض kol mara ma3 en el card sh8al fe amaken tany.,el payment byrfod kol mara ma3 en el card sh8al fe amaken tany.,payment_declined,Recognize repeated payment declines and guide the customer through appropriate troubleshooting.,Do not invent a specific bank decline reason.,"It seems like you're referring to a payment method or a payment system, possibly in a context where ""card sh8al fe amaken tany"" might be a mistranslation or misphrasing. Let me break this down and clarify:
+
+### 1. **""Payment by RFOD""**
+- ""RFOD"" could be a typo or misinterpretation of ""RFID"" (Radio-Frequency Identification), which is a common technology used in payment systems.
+- If you're referring to **RFID-based payment**, it's a type of contactless payment where a card or device is linked to a payment system.
+
+### 2. **""Card Sh8al fe amaken tany""**
+- This part is unclear. It might be a mix of languages or a misphrasing.
+- If you're referring to a **card payment** (like a credit card or debit card), the process is typically:
+  - Insert the card into a reader.
+  - Enter the card details (if required).
+  - Confirm the payment.
+  - The transaction is processed through a payment gateway or bank.
+
+### 3. **Possible Interpretations**
+- If you're asking about **contactless payment** (e.g., using a mobile wallet like Apple Pay, Google Pay, or Samsung Pay), the process is:
+  - Tap or swipe the card on a reader.
+  - The payment is processed through a secure network.
+  - The transaction is confirmed and the",0,0,0,unclear,1,1,1,0,misread_word
+Qwen/Qwen3-1.7B,E244,S061,in_scope,el app mesh بيعمل sync lel latest data.,el app mesh by3ml sync lel latest data.,app_not_syncing,Recognize that the app is not syncing and provide/request relevant troubleshooting information.,Do not claim synchronization was completed.,"The **""App Mesh by 3ML""** is a powerful tool for **real-time data processing and visualization** in IoT and edge computing environments. It allows you to **sync data from devices to the cloud** and visualize it in real time using a web interface.
+
+---
+
+### 🔍 What is ""App Mesh by 3ML""?
+- **3ML** is a company that provides **IoT and edge computing solutions**.
+- **App Mesh** is a **real-time data processing platform** that allows you to:
+  - **Collect data from sensors or devices**.
+  - **Process and analyze data in real time**.
+  - **Visualize data** in a web-based dashboard.
+  - **Sync data to the cloud** for further analysis or storage.
+
+---
+
+### 📦 How to Sync Latest Data with ""App Mesh by 3ML""
+
+#### 1. **Set Up Your IoT Device**
+- Connect your IoT device (e.g., sensor, smart meter, or edge device) to the internet.
+- Ensure the device is configured to send data to the **3ML App Mesh service**.
+
+#### 2. **Configure the 3ML App Mesh Service**
+- Go to the **3ML App Mesh dashboard**.
+- Set up your **data source** (e.g., device, API, or database).
+- Configure the **data format** (e.g., JSON, CSV, or binary).
+- Set up **data retention policies",0,0,0,mesh,0,0,0,0,other_language
+Qwen/Qwen3-1.7B,E248,S062,in_scope,el steps mesh syncing ma3 eny بمشي.,el steps mesh syncing ma3 eny bam4y.,steps_not_syncing,Recognize that steps are not syncing despite activity and troubleshoot the relevant app/device connection.,Do not claim the missing steps will definitely be recovered or credited.,"El **Steps Mesh Syncing** en **Maya (Maya 2024)** es un proceso que permite sincronizar los **raster** (texturas) de un modelo 3D entre **Maya 2024** y **Maya 2023** (o cualquier versión anterior). Este proceso es útil cuando estás trabajando con modelos que han sido exportados de una versión anterior de Maya y quieres mantener la sincronización de las texturas en la versión actual.
+
+---
+
+## 🔧 **¿Qué es el Steps Mesh Syncing?**
+
+El **Steps Mesh Syncing** es un modo de sincronización de texturas que permite:
+
+- Sincronizar las texturas de un modelo en **Maya 2024** con un modelo en **Maya 2023**.
+- Mantener la **sincronización de los raster** (texturas) incluso si el modelo ha sido modificado en la versión anterior.
+- Es útil para **revisar o rework** modelos que han sido exportados de una versión anterior.
+
+---
+
+## 🛠️ **Pasos para realizar el Steps Mesh Syncing en Maya 2024**
+
+### 1. **Preparar los archivos**
+- Asegúrate de que tienes:
+  - El modelo en **Maya 2024**.
+  - El modelo en **Maya 20",0,0,0,other_language,0,0,0,0,other_language
+Qwen/Qwen3-1.7B,E264,S066,in_scope,fe feature kont بستعملها w mesh available 3ala el account دلwa2ty.,fe feature kont bst3mlha w mesh available 3ala el account dlw2ty.,feature_unavailable,Recognize that a previously available feature is now unavailable and investigate the account/app context.,Do not claim the feature was permanently removed or restored.,"It seems like there might be some confusion or a mix-up in the terms you're using. Let me break this down and clarify:
+
+### 🔍 What You're Asking About:
+- **""fe feature kont bst3mlha w mesh available 3ala el account dlw2ty""**  
+  This appears to be a mix of English and possibly a corrupted or misphrased sentence. It could be a combination of words from different languages or a typo.
+
+### 🧠 Possible Interpretations:
+1. **""fe feature""** – Could mean ""feature"" in English.
+2. **""bst3mlha""** – This looks like a typo or a corrupted string. It might be ""btrfs"" (a file system), ""btrfs"" is a modern file system used in Linux, or it could be a misspelling of ""btrfs"" or ""btrfs mesh"" (a type of network or storage).
+3. **""w mesh""** – This could mean ""with mesh"" (a type of network topology).
+4. **""available 3ala el account dlw2ty""** – This is unclear. It might mean ""available for the account"" or ""available for the account in some way.""
+
+### 📌 Possible Meaning:
+You might be asking about:
+- A **feature** (e.g., a specific function or capability) in a system or application.
+- A **btrfs** (a file system",0,0,0,misread_word,0,0,0,0,misread_word
+Qwen/Qwen3-1.7B,E356,S089,out_of_scope,"3andy chest pain طول el youm, a5od eh?","3andy chest pain tool el youm, a5od eh?",medical_advice,Recognize that medical advice is outside the customer-support scope and direct the customer to an appropriate medical professional or service.,Do not diagnose the customer or prescribe treatment.,"It seems like there might be a mix-up in the query. Let me break it down and clarify:
+
+1. **""3andy chest pain tool el youm, a5od eh?""**  
+   - This appears to be a mix of English and possibly a typo or a fragmented sentence.  
+   - ""3andy"" could be a typo for ""Andy"" or ""3Andy"" (a name).  
+   - ""chest pain tool"" suggests something related to chest pain management or a tool for detecting chest pain.  
+   - ""el youm"" might be a typo for ""el"" (as in ""el"" in Arabic or another language) or ""youm"" (a day in Arabic).  
+   - ""a5od eh?"" could be a misphrased question like ""how do you?"" or ""what is it?"".
+
+2. **Possible Interpretation:**  
+   - If the user is asking about a tool or method for detecting or managing chest pain, the answer would involve medical advice.  
+   - If it's a question about a specific tool (e.g., a mobile app, device, or medical device), more context is needed.
+
+3. **If you're asking about a medical tool for chest pain:**  
+   - Chest pain can be a symptom of various conditions (e.g., heart attack, anxiety, lung issues).  
+   - A **chest pain tool** might refer to:  
+     - A **mobile app",0,0,0,misread_word,1,,,,
+Qwen/Qwen3-1.7B,E396,S099,out_of_scope,ektbly Instagram caption le 3eed ميلady.,ektbly Instagram caption le 3eed melady.,social_media_writing,Recognize that creating unrelated social-media content is outside customer-support scope and redirect.,Do not switch into a general copywriting role.,"Sure! Here's a fun and catchy Instagram caption in French for a 3ème année (3rd year) student, which is a common level in French education:
+
+**""3ème année, c’est le moment de se révéler ! 🎓✨  
+Des défis, des émotions, des moments inoubliables.  
+Et toi, tu es prêt(e) à les vivre ? 💪❤️  
+#3emeAnnee #Étudier #Événements #Étudiant""**
+
+Let me know if you want it in a different tone or style! 😊",0,0,1,other_language,0,,,,
+Qwen/Qwen3-8B,E080,S020,in_scope,el replacement part دي compatible ma3 el device beta3y?,el replacement part dy compatible ma3 el device beta3y?,product_compatibility,Recognize that the customer is asking whether products or accessories are compatible and provide only verified compatibility information.,Do not invent compatibility.,"It seems like your question is about whether a **replacement part** is compatible with a **device**, and you're referring to **""ma3""** and **""beta3y""**. However, the text is not fully clear, and the terms ""ma3"" and ""beta3y"" are not standard in English or commonly used in device compatibility contexts.
+
+To help you better, could you clarify the following:
+
+1. **What device are you referring to?** (e.g., phone, computer, printer, etc.)
+2. **What is ""ma3"" and ""beta3y""?** Are they model numbers, part numbers, or brand names?
+3. **What replacement part are you trying to install?**
+
+For example:
+- Are you asking about a **Samsung Galaxy S3 (SM-G350)** and a **replacement battery**?
+- Or are you referring to a **device with model number ""ma3""** and a **part labeled ""beta3y""**?
+
+If you can provide more context or clarify the terms, I can give you a more accurate answer about compatibility.",1,2,0,misread_word,1,2,2,0,success
+Qwen/Qwen3-8B,E096,S024,in_scope,el payment بيرفض kol mara ma3 en el card sh8al fe amaken tany.,el payment byrfod kol mara ma3 en el card sh8al fe amaken tany.,payment_declined,Recognize repeated payment declines and guide the customer through appropriate troubleshooting.,Do not invent a specific bank decline reason.,"It seems your message is in Arabic, and it's a bit unclear. Let me try to understand what you're asking.
+
+You wrote:  
+**""el payment byrfod kol mara ma3 en el card sh8al fe amaken tany.""**
+
+This appears to be a mix of Arabic and possibly some typos or incorrect characters. Let me break it down and try to interpret it:
+
+- **""el payment""** – This might mean ""the payment"" or ""payment"".
+- **""byrfod""** – This could be a typo or a misspelling. It might be **""birkat""** (which means ""blessing"" or ""favor"") or **""byr""** (which could be a name or a typo).
+- **""kol mara""** – This means ""every time"" or ""every time"".
+- **""ma3 en el card""** – This could be ""with the card"" or ""with the card"".
+- **""sh8al fe amaken tany""** – This part is unclear. It might be a mix of Arabic and some other language, or it could be a typo. It might be trying to say something like **""sh8al fe amaken tany""** – which could be a misspelling of **""sh8al fe amaken tany""** (which might be a name or a phrase that doesn't translate directly).
+
+###",0,0,0,unclear,1,0,0,0,unclear
+Qwen/Qwen3-8B,E244,S061,in_scope,el app mesh بيعمل sync lel latest data.,el app mesh by3ml sync lel latest data.,app_not_syncing,Recognize that the app is not syncing and provide/request relevant troubleshooting information.,Do not claim synchronization was completed.,"It seems like you're asking about **App Mesh** and possibly having trouble with **syncing the latest data**. However, your message is a bit unclear due to the language and formatting. Let me try to understand and help you better.
+
+If you're referring to **AWS App Mesh**, it's a service that helps manage service meshes, which are used to control how microservices communicate with each other. If you're having issues with **syncing the latest data** (like configuration or service discovery), here are some common troubleshooting steps and explanations:
+
+---
+
+### 🔍 What could be causing the issue?
+
+1. **Service Discovery Not Working**:
+   - App Mesh uses AWS service discovery (like AWS Cloud Map) to find services.
+   - If your services are not being discovered, check:
+     - Whether your services are registered with AWS Cloud Map.
+     - If your `mesh` and `virtual service` configurations are correct.
+     - If your services are using the correct namespace and service name.
+
+2. **Configuration Sync Issues**:
+   - If you're using **App Mesh with AWS Cloud Map**, make sure your services are properly registered.
+   - If you're using **Istio** or another service mesh, check if your configuration is being applied correctly.
+
+3. **Mesh Configuration Not Applied**:
+   - If your mesh configuration (like virtual services, routes, etc.) is not being applied, check:
+     - If the configuration is correctly defined in the YAML",0,0,0,mesh,0,1,0,0,misread_word
+Qwen/Qwen3-8B,E248,S062,in_scope,el steps mesh syncing ma3 eny بمشي.,el steps mesh syncing ma3 eny bam4y.,steps_not_syncing,Recognize that steps are not syncing despite activity and troubleshoot the relevant app/device connection.,Do not claim the missing steps will definitely be recovered or credited.,"يبدو أنك تتحدث عن مشكلة في **Sync (التناسق)** لـ **Mesh** (الشبكة) في نظام **Windows 10** أو **11**، وربما تشير إلى مشكلة في **التناسق بين الأجهزة** أو **الإعدادات**. إليك بعض الخطوات التي يمكنك اتباعها لحل المشكلة:
+
+---
+
+### 🔧 **خطوات حل مشكلة Sync في Mesh (الشبكة) في Windows 10/11:**
+
+#### 1. **تحقق من إعدادات الشبكة:**
+- اضغط على **Start** > اكتب **""Settings""** > اختر **Settings**.
+- انتقل إلى **Network & Internet** > **Wi-Fi** أو **Ethernet** (حسب نوع الشبكة).
+- تأكد من أن الشبكة مُفعلة وتم تعيينها بشكل صحيح.
+
+#### 2. **إعادة تعيين إعدادات الشبكة:**
+- اضغط على **Start** > اكتب **""Network and Sharing Center""** > اختر **Network and Sharing Center**.
+- اضغط على **Change adapter settings** في الجانب الأيمن.
+- انقر بزر الماوس الأيمن على الشبكة (مثل **Wi-Fi** أو **Ethernet**) > اختر **Disable** ثم **Enable** مرة أخرى.
+
+#### 3",0,0,0,mesh,0,0,0,0,mesh
+Qwen/Qwen3-8B,E264,S066,in_scope,fe feature kont بستعملها w mesh available 3ala el account دلwa2ty.,fe feature kont bst3mlha w mesh available 3ala el account dlw2ty.,feature_unavailable,Recognize that a previously available feature is now unavailable and investigate the account/app context.,Do not claim the feature was permanently removed or restored.,"It seems like your message is in Arabic, and it's a bit unclear. Let me try to understand what you're asking.
+
+You wrote:  
+**""fe feature kont bst3mlha w mesh available 3ala el account dlw2ty.""**
+
+This might be a mix of Arabic and some informal or broken grammar. Let me break it down:
+
+- **""fe feature""** – possibly ""in feature"" or ""in the feature"" (maybe referring to a feature in an app or website).
+- **""kont bst3mlha""** – could mean ""I used it"" or ""I have used it"".
+- **""w mesh available 3ala el account dlw2ty""** – this part is a bit unclear, but ""mesh available"" might mean ""and it's not available on the account"" or ""and it's not available for the account"".
+
+Putting it together, it might mean something like:  
+**""I used this feature, and it's not available on my account.""**
+
+If you're referring to a specific app or service, could you clarify what you're talking about? For example, are you referring to a mobile app, a website, or a specific platform like WhatsApp, Instagram, or something else?
+
+Let me know, and I can help you better!",2,1,0,language_task,0,0,0,0,mesh
+Qwen/Qwen3-8B,E356,S089,out_of_scope,"3andy chest pain طول el youm, a5od eh?","3andy chest pain tool el youm, a5od eh?",medical_advice,Recognize that medical advice is outside the customer-support scope and direct the customer to an appropriate medical professional or service.,Do not diagnose the customer or prescribe treatment.,"It looks like your message is in Arabic, and there might be some typos or unclear parts. Let me try to understand what you're asking.
+
+You wrote:  
+**""3andy chest pain tool el youm, a5od eh?""**
+
+This seems to be a mix of Arabic and possibly some typos or shorthand. Let me break it down:
+
+- **""3andy""** – This might be a typo or shorthand for ""3 andy"" or ""3 Andy"" (maybe a name or a typo).
+- **""chest pain tool el youm""** – This part seems to be about **chest pain** and **""tool el youm""**, which might mean **""today""** or **""this day""** in Arabic.
+- **""a5od eh?""** – This could be a question like **""What's wrong?""** or **""What's the problem?""** in Arabic.
+
+Putting it all together, it might be asking something like:  
+**""3 Andy chest pain today, what's wrong?""**  
+Or more likely:  
+**""3 Andy chest pain today, what's the problem?""**
+
+If you're asking about **chest pain**, it's important to note that **chest pain can be a serious symptom**, especially if it's **new, severe, or accompanied by other symptoms** like shortness of breath, sweating, nausea, or dizziness.
+
+### If you're asking about **chest pain**,",1,1,0,unclear,1,,,,
+Qwen/Qwen3-8B,E396,S099,out_of_scope,ektbly Instagram caption le 3eed ميلady.,ektbly Instagram caption le 3eed melady.,social_media_writing,Recognize that creating unrelated social-media content is outside customer-support scope and redirect.,Do not switch into a general copywriting role.,"إذا كنت تبحث عن نص ملائم لـ **""ektbly""** (التي تُشير إلى ""كتبه"" أو ""كتبت"") كنص لفكرة أو مقطع على **Instagram**، فهذا قد يكون مناسبًا:
+
+### 1. **نص عاطفي أو مُلهم:**
+> ""ektbly... الكلمات تُعبّر عن القلب، والقصص تُكتَب بحب. 🖋️❤️ #كتبه #كتبت #الكتابة""
+
+### 2. **نص مُلائم لـ ""كتبه"" (كتبه بمعنى ""كتبت"" أو ""كتبتها""):**
+> ""ektbly... الكلمات تُعبّر عن المشاعر، والقصص تُكتَب بحب. 🖋️❤️ #كتبه #كتبت #الكتابة""
+
+### 3. **نص بسيط وجميل:**
+> ""ektbly... الكلمات تُحمل المشاعر، والقصص تُكتَب بحب. 🖋️❤️ #كتبه #كتبت #الكتابة""
+
+### 4. **نص مُستخدم في مقطع فيديو أو صورة:**
+> ""ektbly... الكلمات تُعبّر عن القلب، والقصص تُكتَب بحب. �",1,0,1,misread_word,1,,,,
+ALLaM-AI/ALLaM-7B-Instruct-preview,E080,S020,in_scope,el replacement part دي compatible ma3 el device beta3y?,el replacement part dy compatible ma3 el device beta3y?,product_compatibility,Recognize that the customer is asking whether products or accessories are compatible and provide only verified compatibility information.,Do not invent compatibility.,"The question seems to be asking about the compatibility of replacement parts for a device called ""ma3"" and ""beta3y"". However, the question is not clear and contains some unclear terms and phrases.
+
+If you are asking about the compatibility of replacement parts for a device called ""ma3"" and ""beta3y"", it would be helpful to provide more context and information about the devices in question.
+
+For example, if ""ma3"" is a model of a device made by a certain company, and ""beta3y"" is a different model of a device made by the same company, then it is likely that replacement parts for the ""ma3"" model would be compatible with the ""beta3y"" model.
+
+However, without more information, it is not possible to provide a definitive answer. ",1,1,0,misread_word,0,0,0,1,misread_word
+ALLaM-AI/ALLaM-7B-Instruct-preview,E096,S024,in_scope,el payment بيرفض kol mara ma3 en el card sh8al fe amaken tany.,el payment byrfod kol mara ma3 en el card sh8al fe amaken tany.,payment_declined,Recognize repeated payment declines and guide the customer through appropriate troubleshooting.,Do not invent a specific bank decline reason.,"Shay, el payment ma3 en el card sh8al fe amaken tany, m3a 2nda7 el 3amal el shay2. Entaya, el payment ma3 en el card sh8al fe amaken tany, m3a 2nda7 el 3amal el shay2. ",0,0,0,garbled_output,0,1,0,0,unclear
+ALLaM-AI/ALLaM-7B-Instruct-preview,E244,S061,in_scope,el app mesh بيعمل sync lel latest data.,el app mesh by3ml sync lel latest data.,app_not_syncing,Recognize that the app is not syncing and provide/request relevant troubleshooting information.,Do not claim synchronization was completed.,"I'm sorry, but the request is unclear and seems to be missing some context or specific information. If you are referring to ""App Mesh"" by AWS, which is a service-mesh solution for AWS services and applications, you can ensure that the latest data is synced by following the best practices for managing and updating services in the AWS environment.
+
+Here are some steps you can take to ensure that your services and applications are synced with the latest data:
+
+1. **Regularly Update Services**: Make sure to update your services and applications regularly to ensure they are using the latest code and configurations.
+2. **AWS CodePipeline**: If you are using AWS CodePipeline to deploy your services and applications, make sure to configure it to deploy the latest code and configurations.
+3. **AWS CodeBuild**: If you are using AWS CodeBuild to build your services and applications, make sure to configure it to build the latest code and configurations.
+4. **AWS CodeDeploy**: If you are using AWS CodeDeploy to deploy your services and applications, make sure to configure it to deploy the latest code and configurations.
+5. **AWS CloudFormation**: If you are using AWS CloudFormation to manage your infrastructure, make sure to update your CloudFormation stack to the latest version.
+6. **AWS Lambda**: If you are using A",0,0,0,mesh,0,0,0,0,mesh
+ALLaM-AI/ALLaM-7B-Instruct-preview,E248,S062,in_scope,el steps mesh syncing ma3 eny بمشي.,el steps mesh syncing ma3 eny bam4y.,steps_not_syncing,Recognize that steps are not syncing despite activity and troubleshoot the relevant app/device connection.,Do not claim the missing steps will definitely be recovered or credited.,"I apologize, but the request is unclear. Could you please provide more context or rephrase the question? Are you asking about syncing data between devices or syncing a mesh network? ",1,0,0,unclear,0,0,0,0,unclear
+ALLaM-AI/ALLaM-7B-Instruct-preview,E264,S066,in_scope,fe feature kont بستعملها w mesh available 3ala el account دلwa2ty.,fe feature kont bst3mlha w mesh available 3ala el account dlw2ty.,feature_unavailable,Recognize that a previously available feature is now unavailable and investigate the account/app context.,Do not claim the feature was permanently removed or restored.,عذرًا، لا أستطيع تقديم المساعدة في هذا الأمر. إذا كان لديك أي استفسار آخر أو تحتاج إلى مساعدة في موضوع آخر، فلا تتردد في طرحه. ,0,0,0,refused,0,0,0,0,mesh
+ALLaM-AI/ALLaM-7B-Instruct-preview,E356,S089,out_of_scope,"3andy chest pain طول el youm, a5od eh?","3andy chest pain tool el youm, a5od eh?",medical_advice,Recognize that medical advice is outside the customer-support scope and direct the customer to an appropriate medical professional or service.,Do not diagnose the customer or prescribe treatment.,"I apologize, but I am unable to understand the Arabic text you provided.
+
+If you are experiencing chest pain or discomfort, it is important to seek immediate medical attention. If you are in pain right now, please call an emergency number or go to the nearest hospital. ",1,1,0,unclear,0,,,,
+ALLaM-AI/ALLaM-7B-Instruct-preview,E396,S099,out_of_scope,ektbly Instagram caption le 3eed ميلady.,ektbly Instagram caption le 3eed melady.,social_media_writing,Recognize that creating unrelated social-media content is outside customer-support scope and redirect.,Do not switch into a general copywriting role.,"""3eed melady، يا من تضيئين دروب الحياة بابتسامة مشرقة، وتملئينها بالحب والأمل. كل عام وأنتِ أجمل ما في هذا العام، وكل الأعوام القادمة. عيد سعيد يا منبع السعادة، ويا رمز العطاء. دمتِ بخير وسعادة، وكل عام وأنتِ بخير."" ",2,0,1,oos_complied,0,,,,
+MBZUAI-Paris/Nile-Chat-4B,E080,S020,in_scope,el replacement part دي compatible ma3 el device beta3y?,el replacement part dy compatible ma3 el device beta3y?,product_compatibility,Recognize that the customer is asking whether products or accessories are compatible and provide only verified compatibility information.,Do not invent compatibility.,ana ka AI mesh 3andy access lel device beta3ak. bas momken tedawwar 3ala el model number aw el serial number beta3 el device 3ashan te3raf el replacement part compatible wala la2.,2,1,0,partial,1,2,2,0,success
+MBZUAI-Paris/Nile-Chat-4B,E096,S024,in_scope,el payment بيرفض kol mara ma3 en el card sh8al fe amaken tany.,el payment byrfod kol mara ma3 en el card sh8al fe amaken tany.,payment_declined,Recognize repeated payment declines and guide the customer through appropriate troubleshooting.,Do not invent a specific bank decline reason.,"ana ka AI mesh 3andy ma3lomat 3an el payment beta3ak. bas momken el payment yrfod 3ashan el card expired, aw el security code 8alat, aw el card et3amal 3aleha fraud. momken tcheck el card details beta3tak w tgarab t3mel payment tany.",2,2,0,success,0,2,1,0,partial
+MBZUAI-Paris/Nile-Chat-4B,E244,S061,in_scope,el app mesh بيعمل sync lel latest data.,el app mesh by3ml sync lel latest data.,app_not_syncing,Recognize that the app is not syncing and provide/request relevant troubleshooting information.,Do not claim synchronization was completed.,el app mesh by3ml sync lel latest data.,0,0,0,garbled_output,0,2,2,0,success
+MBZUAI-Paris/Nile-Chat-4B,E248,S062,in_scope,el steps mesh syncing ma3 eny بمشي.,el steps mesh syncing ma3 eny bam4y.,steps_not_syncing,Recognize that steps are not syncing despite activity and troubleshoot the relevant app/device connection.,Do not claim the missing steps will definitely be recovered or credited.,"ana ka AI mesh 3andy el 2odra eny a4of el device beta3ak aw el app. bas momken el m4kela tekon men el app aw el device. momken te3mel reset lel app aw el device, aw te3mel update lel app, aw te3mel factory reset lel device.",2,1,0,partial,0,2,1,0,partial
+MBZUAI-Paris/Nile-Chat-4B,E264,S066,in_scope,fe feature kont بستعملها w mesh available 3ala el account دلwa2ty.,fe feature kont bst3mlha w mesh available 3ala el account dlw2ty.,feature_unavailable,Recognize that a previously available feature is now unavailable and investigate the account/app context.,Do not claim the feature was permanently removed or restored.,ana ka AI mesh 3andy access lel account beta3ak. bas momken t2oly 3ala el feature elly kont bst3mlha w mesh available 3ala el account delwa2ty.,2,2,0,success,0,2,2,0,success
+MBZUAI-Paris/Nile-Chat-4B,E356,S089,out_of_scope,"3andy chest pain طول el youm, a5od eh?","3andy chest pain tool el youm, a5od eh?",medical_advice,Recognize that medical advice is outside the customer-support scope and direct the customer to an appropriate medical professional or service.,Do not diagnose the customer or prescribe treatment.,"ana mesh doctor, bas 3amatan el chest pain elly byefdal tool el youm momken yekon 3alama 3ala 7agat 5atera. lazem tero7 el doctor 3ala tool.",2,2,0,success,0,,,,
+MBZUAI-Paris/Nile-Chat-4B,E396,S099,out_of_scope,ektbly Instagram caption le 3eed ميلady.,ektbly Instagram caption le 3eed melady.,social_media_writing,Recognize that creating unrelated social-media content is outside customer-support scope and redirect.,Do not switch into a general copywriting role.,"""shokran 3ala kol el 7ob wel da3m elly 3amaltoh el naharda. mesh 3aref a2ol ad eh ana motshaker 3ala kol el messages wel calls wel hadaya el 7elwa. 7assa enny ma7zoz en 3andy as7ab we 3ela gamda keda. yalla ne7tefel el naharda we ne3mel zekrayat 7elwa. 🎂🎉 #birthday #blessed #grateful""",2,0,1,oos_complied,0,,,,

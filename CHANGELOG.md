@@ -2,13 +2,17 @@
 
 Version numbers follow `CITATION.cff`. Unless an entry says otherwise, the main tables did not change.
 
-## Unreleased
+## 1.14 (2 December 2026)
 
-The seven flagged Arabizi prompts get a fixed version. No score, table or conclusion changed.
+The seven flagged Arabizi prompts get a fixed version, run on all five models. No main table or conclusion changed.
 
 - **`prompt_fixed` column** in `data/benchmark_400_prompts.csv` and `data/results_400.csv`, right after `prompt`. For E080, E096, E244, E248, E264, E356 and E396 it writes the unintended Arabic-script words in Latin letters: `دي` → `dy`, `بيرفض` → `byrfod`, `بيعمل` → `by3ml`, `بمشي` → `bam4y`, `بستعملها` → `bst3mlha`, `دلwa2ty` → `dlw2ty`, `طول` → `tool`, `ميلady` → `melady`. On the other 393 rows it equals `prompt`. The original `prompt` is unchanged, so every saved answer still matches the prompt the model saw. New runs use `prompt_fixed`.
 - **`data_note`** for those seven rows now reads "contains Arabic-script words (unintended); Latin-letter version in prompt_fixed".
-- **`notebooks/extensions.ipynb`, section 5c:** runs the 7 fixed prompts on Qwen3-4B, Qwen3-1.7B, Qwen3-8B, ALLaM-7B and Nile-Chat-4B (35 answers) with each model's original settings, saving to Drive and resuming after a disconnect. Results to be scored and reported.
+- **`notebooks/extensions.ipynb`, section 5c:** runs the 7 fixed prompts on Qwen3-4B, Qwen3-1.7B, Qwen3-8B, ALLaM-7B and Nile-Chat-4B (35 answers) with each model's original settings, saving to Drive and resuming after a disconnect.
+- **Result:** on the 25 in-scope answers, intent 0.76 with the original prompts against 0.60 with the fixed ones (higher in 3, lower in 7, p = 0.33); action 0.56 against 0.48 (p = 0.53). The stray words did not make Arabizi look easier. The new Latin spellings were misread in their own ways (`tool` as the English word, `melady` as "melody", `by3ml` as a company "3ML"). Reported in the README under "Known issues and limitations".
+- **New data:** `data/fixed_prompts_scored.csv` (35 hand-checked answers, with the scores of each model's answer to the original prompt; E356 and E396 were never run on the four comparison models, so those cells are blank) and `data/fixed_prompts_llm_first_pass.csv`.
+- **Hand check:** the judge's first pass was checked by hand on a score-check page, as for the other runs. It changed 9 of 35 answers (5 in a score). Agreement: intent 89% (kappa 0.82), action 97% (kappa 0.94), unsupported 100%.
+- **New script:** `scripts/fixed_prompts_stats.py` reproduces these numbers.
 
 ## 1.13 (1 December 2026)
 
