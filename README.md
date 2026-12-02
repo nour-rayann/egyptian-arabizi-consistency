@@ -43,7 +43,7 @@ RUBRIC.md                         how every answer is scored, with the conventio
 CHANGELOG.md                      what changed in each version
 requirements.txt                  versions the analysis scripts were run with
 data/
-  benchmark_400_prompts.csv       the 400 prompts and gold labels
+  benchmark_400_prompts.csv       the 400 prompts and gold labels; prompt_fixed has the 7 flagged Arabizi prompts in Latin letters (use it for new runs)
   results_400.csv                 prompts + model responses + scores + response type
                                   (_v1 columns: earlier versions of the 14 rewritten prompts)
   q1_transliteration_sheet.csv    the 100 Arabizi requests rewritten word for word in Arabic script
@@ -60,7 +60,7 @@ data/
   more_models_scored.csv          other models' answers to the in-scope requests, with scores (Qwen3-1.7B, ALLaM-7B, Nile-Chat-4B, Qwen3-8B)
 notebooks/
   qwen3_4b_egyptian_arabic_evaluation.ipynb   builds the benchmark, runs the model, summarizes scores
-  extensions.ipynb                the follow-up experiments: system prompt, fixes, spelling, other models, hidden states
+  extensions.ipynb                the follow-up experiments: system prompt, fixes, spelling, other models, the 7 fixed Arabizi prompts, hidden states
 scripts/
   summarize.py                    recomputes the main tables, the script test and the Arabizi response types
   stats.py                        confidence intervals and paired significance tests
@@ -365,7 +365,9 @@ Almost all unsupported actions here are out-of-scope requests that the model ful
 - **Synthetic requests.** All scenarios were written by the author, not collected from real users.
 - **Seven Arabizi prompts contain Arabic-script words** that were not intended (E080, E096, E244, E248, E264, E356, E396). E328 is mixed script on purpose (`edge_case = mixed_script`).
 
-These rows are flagged in the `data_note` column and were not changed, so the scores match the prompts the model saw. Leaving those scenarios out does not change any conclusion (see "How sure are these numbers?").
+These rows are flagged in the `data_note` column and their `prompt` was not changed, so the scores match the prompts the model saw. Leaving those scenarios out does not change any conclusion (see "How sure are these numbers?").
+
+A Latin-letter version of each is in the new `prompt_fixed` column of `data/benchmark_400_prompts.csv` and `data/results_400.csv` (for example, `بيرفض` → `byrfod` in E096; E264 has two words fixed). On the other 393 rows `prompt_fixed` is the same as `prompt`. **Every new run uses `prompt_fixed`.** The 7 fixed prompts are being run on all five models (section 5c of `notebooks/extensions.ipynb`) to check whether the stray Arabic-script words made Arabizi look easier; the results will be reported here once scored.
 
 ## Next steps
 
